@@ -38,5 +38,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
+
+        
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace TuttiPanzerotti_Proyecto_Integrador
+﻿    namespace TuttiPanzerotti_Proyecto_Integrador
 {
     partial class FormConfiguracion
     {
