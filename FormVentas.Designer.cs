@@ -56,6 +56,9 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.textBox3 = new System.Windows.Forms.TextBox();
             this.tabPage2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -77,10 +80,10 @@
             this.tabPage2.Controls.Add(this.button3);
             this.tabPage2.Controls.Add(this.panel4);
             this.tabPage2.Controls.Add(this.panel3);
-            this.tabPage2.Location = new System.Drawing.Point(4, 34);
+            this.tabPage2.Location = new System.Drawing.Point(4, 29);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
-            this.tabPage2.Size = new System.Drawing.Size(1212, 759);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(1212, 764);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Gestionar Ventas ";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -224,7 +227,7 @@
             this.tabPage1.Controls.Add(this.panel1);
             this.tabPage1.Location = new System.Drawing.Point(4, 29);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage1.Size = new System.Drawing.Size(1212, 764);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Cobrar Pedidos";
@@ -240,6 +243,9 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.textBox3);
+            this.groupBox2.Controls.Add(this.label7);
+            this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.button4);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.button1);
@@ -258,7 +264,7 @@
             // button4
             // 
             this.button4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button4.Location = new System.Drawing.Point(6, 152);
+            this.button4.Location = new System.Drawing.Point(6, 208);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(134, 35);
             this.button4.TabIndex = 6;
@@ -268,7 +274,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(13, 68);
+            this.label2.Location = new System.Drawing.Point(13, 142);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(126, 20);
             this.label2.TabIndex = 5;
@@ -277,7 +283,7 @@
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button1.Location = new System.Drawing.Point(146, 152);
+            this.button1.Location = new System.Drawing.Point(146, 207);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(134, 35);
             this.button1.TabIndex = 4;
@@ -287,7 +293,7 @@
             // radioButton_Transferencia
             // 
             this.radioButton_Transferencia.AutoSize = true;
-            this.radioButton_Transferencia.Location = new System.Drawing.Point(104, 109);
+            this.radioButton_Transferencia.Location = new System.Drawing.Point(104, 165);
             this.radioButton_Transferencia.Name = "radioButton_Transferencia";
             this.radioButton_Transferencia.Size = new System.Drawing.Size(131, 24);
             this.radioButton_Transferencia.TabIndex = 3;
@@ -298,7 +304,7 @@
             // radioButton_Efectivo
             // 
             this.radioButton_Efectivo.AutoSize = true;
-            this.radioButton_Efectivo.Location = new System.Drawing.Point(7, 109);
+            this.radioButton_Efectivo.Location = new System.Drawing.Point(7, 168);
             this.radioButton_Efectivo.Name = "radioButton_Efectivo";
             this.radioButton_Efectivo.Size = new System.Drawing.Size(91, 24);
             this.radioButton_Efectivo.TabIndex = 2;
@@ -364,6 +370,31 @@
             this.tabControl1.Size = new System.Drawing.Size(1220, 797);
             this.tabControl1.TabIndex = 2;
             // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(147, 118);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(71, 20);
+            this.label4.TabIndex = 7;
+            this.label4.Text = "Faltan $ ";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(17, 89);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(125, 20);
+            this.label7.TabIndex = 8;
+            this.label7.Text = "Ingresar monto: ";
+            // 
+            // textBox3
+            // 
+            this.textBox3.Location = new System.Drawing.Point(146, 89);
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(100, 26);
+            this.textBox3.TabIndex = 9;
+            // 
             // FormVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -423,5 +454,8 @@
         private System.Windows.Forms.RadioButton radioButton_Efectivo;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label4;
     }
 }

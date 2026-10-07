@@ -71,11 +71,5 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             AbrirFormularioEnPanel(reporteEstadisticas);
         }
 
-        private void button_Configuracion_Click(object sender, EventArgs e)
-        {
-            Form configuracion = new FormConfiguracion();
-            configuracion.ShowDialog();
-
-        }
     }
 }

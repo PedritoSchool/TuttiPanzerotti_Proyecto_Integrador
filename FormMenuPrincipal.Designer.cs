@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMenuPrincipal));
             this.panelLateralOperaciones = new System.Windows.Forms.Panel();
-            this.button_Configuracion = new System.Windows.Forms.Button();
             this.button_Reporte_Y_Estadisticas = new System.Windows.Forms.Button();
             this.button_Logistica = new System.Windows.Forms.Button();
             this.button_Clientes = new System.Windows.Forms.Button();
@@ -51,7 +50,6 @@
             // panelLateralOperaciones
             // 
             this.panelLateralOperaciones.BackColor = System.Drawing.Color.Red;
-            this.panelLateralOperaciones.Controls.Add(this.button_Configuracion);
             this.panelLateralOperaciones.Controls.Add(this.button_Reporte_Y_Estadisticas);
             this.panelLateralOperaciones.Controls.Add(this.button_Logistica);
             this.panelLateralOperaciones.Controls.Add(this.button_Clientes);
@@ -64,20 +62,6 @@
             this.panelLateralOperaciones.Name = "panelLateralOperaciones";
             this.panelLateralOperaciones.Size = new System.Drawing.Size(250, 744);
             this.panelLateralOperaciones.TabIndex = 0;
-            // 
-            // button_Configuracion
-            // 
-            this.button_Configuracion.Dock = System.Windows.Forms.DockStyle.Top;
-            this.button_Configuracion.FlatAppearance.BorderSize = 0;
-            this.button_Configuracion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button_Configuracion.Location = new System.Drawing.Point(0, 521);
-            this.button_Configuracion.Name = "button_Configuracion";
-            this.button_Configuracion.Size = new System.Drawing.Size(250, 45);
-            this.button_Configuracion.TabIndex = 7;
-            this.button_Configuracion.Text = "Configuración";
-            this.button_Configuracion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button_Configuracion.UseVisualStyleBackColor = true;
-            this.button_Configuracion.Click += new System.EventHandler(this.button_Configuracion_Click);
             // 
             // button_Reporte_Y_Estadisticas
             // 
@@ -234,7 +218,6 @@
         private System.Windows.Forms.Button button_Logistica;
         private System.Windows.Forms.Button button_Clientes;
         private System.Windows.Forms.Button button_Ventas;
-        private System.Windows.Forms.Button button_Configuracion;
         private System.Windows.Forms.Button button_Reporte_Y_Estadisticas;
         private System.Windows.Forms.Panel panel_Libre;
         private System.Windows.Forms.Panel Panel_Logo;

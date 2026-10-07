@@ -21,10 +21,26 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void button_RegistrarSabor_Click(object sender, EventArgs e)
         {
-          using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
             {
                 // Aquí puedes agregar la lógica para registrar un nuevo sabor en la base de datos.|
 
+            }
+        }
+
+        private void txtbox_NombreSabor_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtbox_costoUnitario_de_Elaboracion_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
+            {
+                e.Handled = true;
             }
         }
     }
