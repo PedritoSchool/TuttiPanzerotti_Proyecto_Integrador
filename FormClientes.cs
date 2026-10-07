@@ -19,6 +19,19 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         }
 
+        private void tableLayoutPanel4_Paint(object sender, PaintEventArgs e)
+        {
 
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

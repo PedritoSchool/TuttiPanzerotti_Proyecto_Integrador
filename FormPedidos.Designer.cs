@@ -64,6 +64,7 @@
             this.button_CancelarPedido = new System.Windows.Forms.Button();
             this.button_BuscarGestionP = new System.Windows.Forms.Button();
             this.txtbox_FiltrarTelefonoPedidos = new System.Windows.Forms.TextBox();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -80,6 +81,7 @@
             this.groupBox8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.groupBox7.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // button_GuardarPedido
@@ -109,7 +111,7 @@
             this.tabControl1.Location = new System.Drawing.Point(0, 0);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1125, 654);
+            this.tabControl1.Size = new System.Drawing.Size(1125, 718);
             this.tabControl1.TabIndex = 7;
             // 
             // tabPage1
@@ -118,7 +120,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 29);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1117, 621);
+            this.tabPage1.Size = new System.Drawing.Size(1117, 685);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Registrar Pedidos";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -129,12 +131,13 @@
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.Controls.Add(this.groupBox4, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.groupBox3, 0, 0);
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1343, 628);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1111, 679);
             this.tableLayoutPanel1.TabIndex = 5;
             // 
             // groupBox4
@@ -146,10 +149,11 @@
             this.groupBox4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox4.Location = new System.Drawing.Point(3, 94);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(1337, 531);
+            this.groupBox4.Size = new System.Drawing.Size(1105, 582);
             this.groupBox4.TabIndex = 4;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Armado del pedido";
+            this.groupBox4.Enter += new System.EventHandler(this.groupBox4_Enter);
             // 
             // groupBox2
             // 
@@ -319,7 +323,7 @@
             this.groupBox3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox3.Location = new System.Drawing.Point(3, 3);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(1337, 85);
+            this.groupBox3.Size = new System.Drawing.Size(1105, 85);
             this.groupBox3.TabIndex = 3;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Datos del Cliente";
@@ -354,32 +358,33 @@
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.panel2);
             this.tabPage2.Controls.Add(this.panel1);
             this.tabPage2.Controls.Add(this.groupBox7);
-            this.tabPage2.Controls.Add(this.button_BuscarGestionP);
-            this.tabPage2.Controls.Add(this.txtbox_FiltrarTelefonoPedidos);
             this.tabPage2.Location = new System.Drawing.Point(4, 29);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1117, 621);
+            this.tabPage2.Size = new System.Drawing.Size(1117, 685);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Gestión de pedidos";
             this.tabPage2.UseVisualStyleBackColor = true;
+            this.tabPage2.Click += new System.EventHandler(this.tabPage2_Click);
             // 
             // panel1
             // 
             this.panel1.Controls.Add(this.groupBox8);
             this.panel1.Location = new System.Drawing.Point(11, 88);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(913, 527);
+            this.panel1.Size = new System.Drawing.Size(913, 589);
             this.panel1.TabIndex = 7;
             // 
             // groupBox8
             // 
             this.groupBox8.Controls.Add(this.dataGridView2);
-            this.groupBox8.Location = new System.Drawing.Point(4, 4);
+            this.groupBox8.Dock = System.Windows.Forms.DockStyle.Left;
+            this.groupBox8.Location = new System.Drawing.Point(0, 0);
             this.groupBox8.Name = "groupBox8";
-            this.groupBox8.Size = new System.Drawing.Size(906, 520);
+            this.groupBox8.Size = new System.Drawing.Size(906, 589);
             this.groupBox8.TabIndex = 0;
             this.groupBox8.TabStop = false;
             this.groupBox8.Text = "Pedidos";
@@ -393,8 +398,9 @@
             this.dataGridView2.ReadOnly = true;
             this.dataGridView2.RowHeadersWidth = 62;
             this.dataGridView2.RowTemplate.Height = 28;
-            this.dataGridView2.Size = new System.Drawing.Size(900, 495);
+            this.dataGridView2.Size = new System.Drawing.Size(900, 564);
             this.dataGridView2.TabIndex = 0;
+            this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
             // 
             // groupBox7
             // 
@@ -430,7 +436,7 @@
             // button_BuscarGestionP
             // 
             this.button_BuscarGestionP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button_BuscarGestionP.Location = new System.Drawing.Point(312, 18);
+            this.button_BuscarGestionP.Location = new System.Drawing.Point(252, 29);
             this.button_BuscarGestionP.Name = "button_BuscarGestionP";
             this.button_BuscarGestionP.Size = new System.Drawing.Size(127, 39);
             this.button_BuscarGestionP.TabIndex = 5;
@@ -439,20 +445,32 @@
             // 
             // txtbox_FiltrarTelefonoPedidos
             // 
-            this.txtbox_FiltrarTelefonoPedidos.Location = new System.Drawing.Point(39, 28);
+            this.txtbox_FiltrarTelefonoPedidos.Location = new System.Drawing.Point(9, 38);
             this.txtbox_FiltrarTelefonoPedidos.Name = "txtbox_FiltrarTelefonoPedidos";
             this.txtbox_FiltrarTelefonoPedidos.Size = new System.Drawing.Size(237, 26);
             this.txtbox_FiltrarTelefonoPedidos.TabIndex = 4;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.button_BuscarGestionP);
+            this.panel2.Controls.Add(this.txtbox_FiltrarTelefonoPedidos);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(3, 3);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1111, 79);
+            this.panel2.TabIndex = 8;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // FormPedidos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(1125, 654);
+            this.ClientSize = new System.Drawing.Size(1125, 718);
             this.Controls.Add(this.tabControl1);
             this.Name = "FormPedidos";
             this.Text = "FormPedidos";
+            this.Load += new System.EventHandler(this.FormPedidos_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
@@ -469,11 +487,12 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.groupBox8.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.groupBox7.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -515,5 +534,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox8;
         private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.Panel panel2;
     }
 }

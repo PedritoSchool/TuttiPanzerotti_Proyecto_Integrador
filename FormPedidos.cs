@@ -25,6 +25,29 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         }
 
+        private void groupBox4_Enter(object sender, EventArgs e)
+        {
 
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void FormPedidos_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
