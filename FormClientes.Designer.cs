@@ -51,36 +51,36 @@
             this.textBox8 = new System.Windows.Forms.TextBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtbox_FiltrarNumeroT_Clientes = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.button_ModificarCliente = new System.Windows.Forms.Button();
-            this.button_EliminarCliente = new System.Windows.Forms.Button();
-            this.button_CancelarCliente = new System.Windows.Forms.Button();
             this.button_RegistrarCliente = new System.Windows.Forms.Button();
+            this.button_CancelarCliente = new System.Windows.Forms.Button();
+            this.button_EliminarCliente = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtbox_NombreC = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtbox_DireccionC = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtbox_NumTelC = new System.Windows.Forms.TextBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.txtbox_ApellidoC = new System.Windows.Forms.TextBox();
+            this.txtbox_NombreC = new System.Windows.Forms.TextBox();
+            this.txtbox_NumTelC = new System.Windows.Forms.TextBox();
+            this.txtbox_DireccionC = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.groupBox4.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBox3
@@ -89,7 +89,7 @@
             this.groupBox3.Dock = System.Windows.Forms.DockStyle.Top;
             this.groupBox3.Location = new System.Drawing.Point(0, 0);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(922, 25);
+            this.groupBox3.Size = new System.Drawing.Size(922, 5);
             this.groupBox3.TabIndex = 5;
             this.groupBox3.TabStop = false;
             // 
@@ -261,8 +261,8 @@
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 2;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 55F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 56.38095F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 43.61905F));
             this.tableLayoutPanel1.Controls.Add(this.pictureBox1, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.dataGridView1, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.groupBox1, 0, 0);
@@ -278,6 +278,17 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(1050, 615);
             this.tableLayoutPanel1.TabIndex = 1;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(595, 3);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(452, 134);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 4;
+            this.pictureBox1.TabStop = false;
+            // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -286,7 +297,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(466, 469);
+            this.dataGridView1.Size = new System.Drawing.Size(586, 469);
             this.dataGridView1.TabIndex = 0;
             // 
             // groupBox1
@@ -295,7 +306,7 @@
             this.groupBox1.Controls.Add(this.txtbox_FiltrarNumeroT_Clientes);
             this.groupBox1.Location = new System.Drawing.Point(3, 3);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(466, 134);
+            this.groupBox1.Size = new System.Drawing.Size(586, 134);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Buscar Cliente";
@@ -305,7 +316,7 @@
             this.txtbox_FiltrarNumeroT_Clientes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtbox_FiltrarNumeroT_Clientes.Location = new System.Drawing.Point(9, 55);
             this.txtbox_FiltrarNumeroT_Clientes.Name = "txtbox_FiltrarNumeroT_Clientes";
-            this.txtbox_FiltrarNumeroT_Clientes.Size = new System.Drawing.Size(186, 26);
+            this.txtbox_FiltrarNumeroT_Clientes.Size = new System.Drawing.Size(306, 26);
             this.txtbox_FiltrarNumeroT_Clientes.TabIndex = 1;
             // 
             // tableLayoutPanel2
@@ -314,13 +325,13 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel3, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.groupBox2, 0, 0);
-            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(475, 143);
+            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(595, 143);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(572, 469);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(452, 469);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
             // tableLayoutPanel3
@@ -334,63 +345,63 @@
             this.tableLayoutPanel3.Controls.Add(this.button_RegistrarCliente, 0, 0);
             this.tableLayoutPanel3.Controls.Add(this.button_CancelarCliente, 3, 0);
             this.tableLayoutPanel3.Controls.Add(this.button_EliminarCliente, 2, 0);
-            this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 412);
             this.tableLayoutPanel3.MaximumSize = new System.Drawing.Size(0, 60);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 54F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(566, 54);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(446, 54);
             this.tableLayoutPanel3.TabIndex = 1;
             // 
             // button_ModificarCliente
             // 
             this.button_ModificarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button_ModificarCliente.Location = new System.Drawing.Point(144, 3);
+            this.button_ModificarCliente.Location = new System.Drawing.Point(114, 3);
             this.button_ModificarCliente.Name = "button_ModificarCliente";
-            this.button_ModificarCliente.Size = new System.Drawing.Size(135, 47);
+            this.button_ModificarCliente.Size = new System.Drawing.Size(105, 47);
             this.button_ModificarCliente.TabIndex = 33;
             this.button_ModificarCliente.Text = "Modificar";
             this.button_ModificarCliente.UseVisualStyleBackColor = false;
-            // 
-            // button_EliminarCliente
-            // 
-            this.button_EliminarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button_EliminarCliente.Location = new System.Drawing.Point(285, 3);
-            this.button_EliminarCliente.Name = "button_EliminarCliente";
-            this.button_EliminarCliente.Size = new System.Drawing.Size(135, 47);
-            this.button_EliminarCliente.TabIndex = 35;
-            this.button_EliminarCliente.Text = "Eliminar";
-            this.button_EliminarCliente.UseVisualStyleBackColor = false;
-            // 
-            // button_CancelarCliente
-            // 
-            this.button_CancelarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button_CancelarCliente.Location = new System.Drawing.Point(426, 3);
-            this.button_CancelarCliente.Name = "button_CancelarCliente";
-            this.button_CancelarCliente.Size = new System.Drawing.Size(137, 47);
-            this.button_CancelarCliente.TabIndex = 36;
-            this.button_CancelarCliente.Text = "Cancelar";
-            this.button_CancelarCliente.UseVisualStyleBackColor = false;
             // 
             // button_RegistrarCliente
             // 
             this.button_RegistrarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
             this.button_RegistrarCliente.Location = new System.Drawing.Point(3, 3);
             this.button_RegistrarCliente.Name = "button_RegistrarCliente";
-            this.button_RegistrarCliente.Size = new System.Drawing.Size(135, 47);
+            this.button_RegistrarCliente.Size = new System.Drawing.Size(105, 47);
             this.button_RegistrarCliente.TabIndex = 34;
             this.button_RegistrarCliente.Text = "Registrar";
             this.button_RegistrarCliente.UseVisualStyleBackColor = false;
             // 
+            // button_CancelarCliente
+            // 
+            this.button_CancelarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
+            this.button_CancelarCliente.Location = new System.Drawing.Point(336, 3);
+            this.button_CancelarCliente.Name = "button_CancelarCliente";
+            this.button_CancelarCliente.Size = new System.Drawing.Size(107, 47);
+            this.button_CancelarCliente.TabIndex = 36;
+            this.button_CancelarCliente.Text = "Cancelar";
+            this.button_CancelarCliente.UseVisualStyleBackColor = false;
+            // 
+            // button_EliminarCliente
+            // 
+            this.button_EliminarCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
+            this.button_EliminarCliente.Location = new System.Drawing.Point(225, 3);
+            this.button_EliminarCliente.Name = "button_EliminarCliente";
+            this.button_EliminarCliente.Size = new System.Drawing.Size(105, 47);
+            this.button_EliminarCliente.TabIndex = 35;
+            this.button_EliminarCliente.Text = "Eliminar";
+            this.button_EliminarCliente.UseVisualStyleBackColor = false;
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.tableLayoutPanel4);
-            this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBox2.Dock = System.Windows.Forms.DockStyle.Top;
             this.groupBox2.Location = new System.Drawing.Point(3, 3);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(566, 403);
+            this.groupBox2.Size = new System.Drawing.Size(446, 300);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Datos del Cliente: ";
@@ -412,96 +423,85 @@
             this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 22);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
             this.tableLayoutPanel4.RowCount = 5;
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 90F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 90F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 90F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 90F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(560, 378);
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(440, 275);
             this.tableLayoutPanel4.TabIndex = 38;
             this.tableLayoutPanel4.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutPanel4_Paint);
             // 
+            // txtbox_ApellidoC
+            // 
+            this.txtbox_ApellidoC.Location = new System.Drawing.Point(202, 37);
+            this.txtbox_ApellidoC.Name = "txtbox_ApellidoC";
+            this.txtbox_ApellidoC.Size = new System.Drawing.Size(180, 26);
+            this.txtbox_ApellidoC.TabIndex = 45;
+            this.txtbox_ApellidoC.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // txtbox_NombreC
+            // 
+            this.txtbox_NombreC.AcceptsTab = true;
+            this.txtbox_NombreC.Location = new System.Drawing.Point(202, 3);
+            this.txtbox_NombreC.Name = "txtbox_NombreC";
+            this.txtbox_NombreC.Size = new System.Drawing.Size(180, 26);
+            this.txtbox_NombreC.TabIndex = 42;
+            // 
+            // txtbox_NumTelC
+            // 
+            this.txtbox_NumTelC.Location = new System.Drawing.Point(202, 105);
+            this.txtbox_NumTelC.Name = "txtbox_NumTelC";
+            this.txtbox_NumTelC.Size = new System.Drawing.Size(183, 26);
+            this.txtbox_NumTelC.TabIndex = 38;
+            // 
+            // txtbox_DireccionC
+            // 
+            this.txtbox_DireccionC.Location = new System.Drawing.Point(202, 71);
+            this.txtbox_DireccionC.Name = "txtbox_DireccionC";
+            this.txtbox_DireccionC.Size = new System.Drawing.Size(180, 26);
+            this.txtbox_DireccionC.TabIndex = 40;
+            // 
             // label4
             // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.Location = new System.Drawing.Point(3, 215);
+            this.label4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label4.Location = new System.Drawing.Point(3, 68);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(248, 20);
+            this.label4.Size = new System.Drawing.Size(193, 34);
             this.label4.TabIndex = 43;
             this.label4.Text = "Dirección:";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
-            // txtbox_NombreC
-            // 
-            this.txtbox_NombreC.AcceptsTab = true;
-            this.txtbox_NombreC.Location = new System.Drawing.Point(257, 3);
-            this.txtbox_NombreC.Name = "txtbox_NombreC";
-            this.txtbox_NombreC.Size = new System.Drawing.Size(180, 26);
-            this.txtbox_NombreC.TabIndex = 42;
-            // 
-            // label2
-            // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label2.Location = new System.Drawing.Point(3, 125);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(248, 20);
-            this.label2.TabIndex = 41;
-            this.label2.Text = "Apellido:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtbox_DireccionC
-            // 
-            this.txtbox_DireccionC.Location = new System.Drawing.Point(257, 183);
-            this.txtbox_DireccionC.Name = "txtbox_DireccionC";
-            this.txtbox_DireccionC.Size = new System.Drawing.Size(180, 26);
-            this.txtbox_DireccionC.TabIndex = 40;
-            // 
             // label3
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label3.Location = new System.Drawing.Point(3, 35);
+            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label3.Location = new System.Drawing.Point(3, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(248, 20);
+            this.label3.Size = new System.Drawing.Size(193, 34);
             this.label3.TabIndex = 39;
             this.label3.Text = "Nombre:";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // txtbox_NumTelC
-            // 
-            this.txtbox_NumTelC.Location = new System.Drawing.Point(257, 273);
-            this.txtbox_NumTelC.Name = "txtbox_NumTelC";
-            this.txtbox_NumTelC.Size = new System.Drawing.Size(183, 26);
-            this.txtbox_NumTelC.TabIndex = 38;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(475, 3);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(572, 134);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 4;
-            this.pictureBox1.TabStop = false;
-            // 
             // label8
             // 
-            this.label8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label8.Location = new System.Drawing.Point(3, 305);
+            this.label8.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label8.Location = new System.Drawing.Point(3, 102);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(248, 20);
+            this.label8.Size = new System.Drawing.Size(193, 34);
             this.label8.TabIndex = 44;
             this.label8.Text = "Número de teléfono:";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // txtbox_ApellidoC
+            // label2
             // 
-            this.txtbox_ApellidoC.Location = new System.Drawing.Point(257, 93);
-            this.txtbox_ApellidoC.Name = "txtbox_ApellidoC";
-            this.txtbox_ApellidoC.Size = new System.Drawing.Size(180, 26);
-            this.txtbox_ApellidoC.TabIndex = 45;
-            this.txtbox_ApellidoC.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label2.Location = new System.Drawing.Point(3, 34);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(193, 34);
+            this.label2.TabIndex = 41;
+            this.label2.Text = "Apellido:";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // FormClientes
             // 
@@ -517,6 +517,7 @@
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -525,7 +526,6 @@
             this.groupBox2.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
