@@ -318,6 +318,7 @@
             this.txtbox_FiltrarNumeroT_Clientes.Name = "txtbox_FiltrarNumeroT_Clientes";
             this.txtbox_FiltrarNumeroT_Clientes.Size = new System.Drawing.Size(306, 26);
             this.txtbox_FiltrarNumeroT_Clientes.TabIndex = 1;
+            this.txtbox_FiltrarNumeroT_Clientes.Tag = "NoLimpiar";
             // 
             // tableLayoutPanel2
             // 

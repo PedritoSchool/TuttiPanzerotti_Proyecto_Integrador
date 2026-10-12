@@ -41,18 +41,18 @@
             this.button_CancelarSabor = new System.Windows.Forms.Button();
             this.button_RegistrarSabor = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.txtbox_costoUnitario_de_Elaboracion = new System.Windows.Forms.TextBox();
-            this.radioButton_No_PrecioUnitario = new System.Windows.Forms.RadioButton();
-            this.radioButton_Si_PrecioUnitario = new System.Windows.Forms.RadioButton();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtbox_IngresarPrecioUnitarioEmpanadas = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtboxCantidadStockSabor = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.txtbox_NombreSabor = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
+            this.txtbox_NombreSabor = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.txtboxCantidadStockSabor = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txtbox_IngresarPrecioUnitarioEmpanadas = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.radioButton_Si_PrecioUnitario = new System.Windows.Forms.RadioButton();
+            this.radioButton_No_PrecioUnitario = new System.Windows.Forms.RadioButton();
+            this.txtbox_costoUnitario_de_Elaboracion = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -96,14 +96,18 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.AllowUserToAddRows = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(3, 143);
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
+            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(566, 596);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // groupBox1
             // 
@@ -123,6 +127,7 @@
             this.txtbox_BuscarSabor.Name = "txtbox_BuscarSabor";
             this.txtbox_BuscarSabor.Size = new System.Drawing.Size(286, 26);
             this.txtbox_BuscarSabor.TabIndex = 1;
+            this.txtbox_BuscarSabor.Tag = "NoLimpiar";
             // 
             // tableLayoutPanel2
             // 
@@ -170,6 +175,7 @@
             this.button_ModificarSabor.TabIndex = 33;
             this.button_ModificarSabor.Text = "Modificar";
             this.button_ModificarSabor.UseVisualStyleBackColor = false;
+            this.button_ModificarSabor.Click += new System.EventHandler(this.button_ModificarSabor_Click);
             // 
             // button_EliminarSabor
             // 
@@ -190,6 +196,7 @@
             this.button_CancelarSabor.TabIndex = 36;
             this.button_CancelarSabor.Text = "Cancelar";
             this.button_CancelarSabor.UseVisualStyleBackColor = false;
+            this.button_CancelarSabor.Click += new System.EventHandler(this.button_CancelarSabor_Click);
             // 
             // button_RegistrarSabor
             // 
@@ -200,6 +207,7 @@
             this.button_RegistrarSabor.TabIndex = 34;
             this.button_RegistrarSabor.Text = "Registrar";
             this.button_RegistrarSabor.UseVisualStyleBackColor = false;
+            this.button_RegistrarSabor.Click += new System.EventHandler(this.button_RegistrarSabor_Click);
             // 
             // groupBox2
             // 
@@ -211,116 +219,6 @@
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Datos del sabor: ";
-            this.groupBox2.Enter += new System.EventHandler(this.groupBox2_Enter);
-            // 
-            // label11
-            // 
-            this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label11.Location = new System.Drawing.Point(3, 348);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(303, 57);
-            this.label11.TabIndex = 38;
-            this.label11.Text = "Costo unitario de elaboración:";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtbox_costoUnitario_de_Elaboracion
-            // 
-            this.txtbox_costoUnitario_de_Elaboracion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtbox_costoUnitario_de_Elaboracion.Location = new System.Drawing.Point(312, 363);
-            this.txtbox_costoUnitario_de_Elaboracion.Name = "txtbox_costoUnitario_de_Elaboracion";
-            this.txtbox_costoUnitario_de_Elaboracion.Size = new System.Drawing.Size(368, 26);
-            this.txtbox_costoUnitario_de_Elaboracion.TabIndex = 29;
-            this.txtbox_costoUnitario_de_Elaboracion.TextChanged += new System.EventHandler(this.txtbox_costoUnitario_de_Elaboracion_TextChanged);
-            // 
-            // radioButton_No_PrecioUnitario
-            // 
-            this.radioButton_No_PrecioUnitario.Location = new System.Drawing.Point(312, 219);
-            this.radioButton_No_PrecioUnitario.Name = "radioButton_No_PrecioUnitario";
-            this.radioButton_No_PrecioUnitario.Size = new System.Drawing.Size(54, 24);
-            this.radioButton_No_PrecioUnitario.TabIndex = 36;
-            this.radioButton_No_PrecioUnitario.TabStop = true;
-            this.radioButton_No_PrecioUnitario.Text = "No";
-            this.radioButton_No_PrecioUnitario.UseVisualStyleBackColor = true;
-            // 
-            // radioButton_Si_PrecioUnitario
-            // 
-            this.radioButton_Si_PrecioUnitario.Location = new System.Drawing.Point(3, 219);
-            this.radioButton_Si_PrecioUnitario.Name = "radioButton_Si_PrecioUnitario";
-            this.radioButton_Si_PrecioUnitario.Size = new System.Drawing.Size(48, 24);
-            this.radioButton_Si_PrecioUnitario.TabIndex = 35;
-            this.radioButton_Si_PrecioUnitario.TabStop = true;
-            this.radioButton_Si_PrecioUnitario.Text = "Si";
-            this.radioButton_Si_PrecioUnitario.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.radioButton_Si_PrecioUnitario.UseVisualStyleBackColor = true;
-            // 
-            // label2
-            // 
-            this.tableLayoutPanel4.SetColumnSpan(this.label2, 2);
-            this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label2.Location = new System.Drawing.Point(3, 150);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(677, 66);
-            this.label2.TabIndex = 37;
-            this.label2.Text = "¿Desea actualizar los datos financieros? ";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label2.Click += new System.EventHandler(this.label2_Click);
-            // 
-            // txtbox_IngresarPrecioUnitarioEmpanadas
-            // 
-            this.txtbox_IngresarPrecioUnitarioEmpanadas.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtbox_IngresarPrecioUnitarioEmpanadas.Location = new System.Drawing.Point(312, 302);
-            this.txtbox_IngresarPrecioUnitarioEmpanadas.Name = "txtbox_IngresarPrecioUnitarioEmpanadas";
-            this.txtbox_IngresarPrecioUnitarioEmpanadas.Size = new System.Drawing.Size(368, 26);
-            this.txtbox_IngresarPrecioUnitarioEmpanadas.TabIndex = 33;
-            // 
-            // label1
-            // 
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Location = new System.Drawing.Point(3, 282);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(303, 66);
-            this.label1.TabIndex = 34;
-            this.label1.Text = "Ingrese Precio Unitario (Empanadas):";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtboxCantidadStockSabor
-            // 
-            this.txtboxCantidadStockSabor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtboxCantidadStockSabor.Location = new System.Drawing.Point(312, 95);
-            this.txtboxCantidadStockSabor.Name = "txtboxCantidadStockSabor";
-            this.txtboxCantidadStockSabor.Size = new System.Drawing.Size(368, 26);
-            this.txtboxCantidadStockSabor.TabIndex = 31;
-            // 
-            // label9
-            // 
-            this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label9.Location = new System.Drawing.Point(3, 66);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(303, 84);
-            this.label9.TabIndex = 32;
-            this.label9.Text = "Cantidad de stock del sabor:";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label9.Click += new System.EventHandler(this.label9_Click);
-            // 
-            // label12
-            // 
-            this.label12.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label12.Location = new System.Drawing.Point(3, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(303, 66);
-            this.label12.TabIndex = 28;
-            this.label12.Text = "Nombre del sabor:";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label12.Click += new System.EventHandler(this.label12_Click);
-            // 
-            // txtbox_NombreSabor
-            // 
-            this.txtbox_NombreSabor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtbox_NombreSabor.Location = new System.Drawing.Point(312, 20);
-            this.txtbox_NombreSabor.Name = "txtbox_NombreSabor";
-            this.txtbox_NombreSabor.Size = new System.Drawing.Size(368, 26);
-            this.txtbox_NombreSabor.TabIndex = 27;
             // 
             // tableLayoutPanel4
             // 
@@ -351,7 +249,115 @@
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel4.Size = new System.Drawing.Size(683, 405);
             this.tableLayoutPanel4.TabIndex = 38;
-            this.tableLayoutPanel4.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutPanel4_Paint);
+            // 
+            // txtbox_NombreSabor
+            // 
+            this.txtbox_NombreSabor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtbox_NombreSabor.Location = new System.Drawing.Point(312, 20);
+            this.txtbox_NombreSabor.Name = "txtbox_NombreSabor";
+            this.txtbox_NombreSabor.Size = new System.Drawing.Size(368, 26);
+            this.txtbox_NombreSabor.TabIndex = 27;
+            this.txtbox_NombreSabor.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbox_NombreSabor_KeyPress_1);
+            // 
+            // label12
+            // 
+            this.label12.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label12.Location = new System.Drawing.Point(3, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(303, 66);
+            this.label12.TabIndex = 28;
+            this.label12.Text = "Nombre del sabor:";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label9
+            // 
+            this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label9.Location = new System.Drawing.Point(3, 66);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(303, 84);
+            this.label9.TabIndex = 32;
+            this.label9.Text = "Cantidad de stock del sabor:";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtboxCantidadStockSabor
+            // 
+            this.txtboxCantidadStockSabor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtboxCantidadStockSabor.Location = new System.Drawing.Point(312, 95);
+            this.txtboxCantidadStockSabor.Name = "txtboxCantidadStockSabor";
+            this.txtboxCantidadStockSabor.Size = new System.Drawing.Size(368, 26);
+            this.txtboxCantidadStockSabor.TabIndex = 31;
+            this.txtboxCantidadStockSabor.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtboxCantidadStockSabor_KeyPress);
+            // 
+            // label1
+            // 
+            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label1.Location = new System.Drawing.Point(3, 282);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(303, 66);
+            this.label1.TabIndex = 34;
+            this.label1.Text = "Ingrese Precio Unitario (Empanadas):";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtbox_IngresarPrecioUnitarioEmpanadas
+            // 
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.Location = new System.Drawing.Point(312, 302);
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.Name = "txtbox_IngresarPrecioUnitarioEmpanadas";
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.Size = new System.Drawing.Size(368, 26);
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.TabIndex = 33;
+            this.txtbox_IngresarPrecioUnitarioEmpanadas.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbox_IngresarPrecioUnitarioEmpanadas_KeyPress);
+            // 
+            // label2
+            // 
+            this.tableLayoutPanel4.SetColumnSpan(this.label2, 2);
+            this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.label2.Location = new System.Drawing.Point(3, 150);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(677, 66);
+            this.label2.TabIndex = 37;
+            this.label2.Text = "¿Desea actualizar los datos financieros? ";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // radioButton_Si_PrecioUnitario
+            // 
+            this.radioButton_Si_PrecioUnitario.Location = new System.Drawing.Point(3, 219);
+            this.radioButton_Si_PrecioUnitario.Name = "radioButton_Si_PrecioUnitario";
+            this.radioButton_Si_PrecioUnitario.Size = new System.Drawing.Size(48, 24);
+            this.radioButton_Si_PrecioUnitario.TabIndex = 35;
+            this.radioButton_Si_PrecioUnitario.TabStop = true;
+            this.radioButton_Si_PrecioUnitario.Text = "Si";
+            this.radioButton_Si_PrecioUnitario.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.radioButton_Si_PrecioUnitario.UseVisualStyleBackColor = true;
+            // 
+            // radioButton_No_PrecioUnitario
+            // 
+            this.radioButton_No_PrecioUnitario.Location = new System.Drawing.Point(312, 219);
+            this.radioButton_No_PrecioUnitario.Name = "radioButton_No_PrecioUnitario";
+            this.radioButton_No_PrecioUnitario.Size = new System.Drawing.Size(54, 24);
+            this.radioButton_No_PrecioUnitario.TabIndex = 36;
+            this.radioButton_No_PrecioUnitario.TabStop = true;
+            this.radioButton_No_PrecioUnitario.Text = "No";
+            this.radioButton_No_PrecioUnitario.UseVisualStyleBackColor = true;
+            // 
+            // txtbox_costoUnitario_de_Elaboracion
+            // 
+            this.txtbox_costoUnitario_de_Elaboracion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtbox_costoUnitario_de_Elaboracion.Location = new System.Drawing.Point(312, 363);
+            this.txtbox_costoUnitario_de_Elaboracion.Name = "txtbox_costoUnitario_de_Elaboracion";
+            this.txtbox_costoUnitario_de_Elaboracion.Size = new System.Drawing.Size(368, 26);
+            this.txtbox_costoUnitario_de_Elaboracion.TabIndex = 29;
+            this.txtbox_costoUnitario_de_Elaboracion.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbox_costoUnitario_de_Elaboracion_KeyPress);
+            // 
+            // label11
+            // 
+            this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label11.Location = new System.Drawing.Point(3, 348);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(303, 57);
+            this.label11.TabIndex = 38;
+            this.label11.Text = "Costo unitario de elaboración:";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // FormCatalogo
             // 

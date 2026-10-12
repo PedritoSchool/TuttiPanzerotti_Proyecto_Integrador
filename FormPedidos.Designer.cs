@@ -56,15 +56,15 @@
             this.txtbox_Nombre = new System.Windows.Forms.TextBox();
             this.txtbox_NumeroTClienteRegistrarPedidos = new System.Windows.Forms.TextBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.button_BuscarGestionP = new System.Windows.Forms.Button();
+            this.txtbox_FiltrarTelefonoPedidos = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox8 = new System.Windows.Forms.GroupBox();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.button_ModificarPedido = new System.Windows.Forms.Button();
             this.button_CancelarPedido = new System.Windows.Forms.Button();
-            this.button_BuscarGestionP = new System.Windows.Forms.Button();
-            this.txtbox_FiltrarTelefonoPedidos = new System.Windows.Forms.TextBox();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -77,11 +77,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_Carrito)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.tabPage2.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.groupBox8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.groupBox7.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // button_GuardarPedido
@@ -370,6 +370,35 @@
             this.tabPage2.UseVisualStyleBackColor = true;
             this.tabPage2.Click += new System.EventHandler(this.tabPage2_Click);
             // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.button_BuscarGestionP);
+            this.panel2.Controls.Add(this.txtbox_FiltrarTelefonoPedidos);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(3, 3);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1111, 79);
+            this.panel2.TabIndex = 8;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
+            // 
+            // button_BuscarGestionP
+            // 
+            this.button_BuscarGestionP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
+            this.button_BuscarGestionP.Location = new System.Drawing.Point(252, 29);
+            this.button_BuscarGestionP.Name = "button_BuscarGestionP";
+            this.button_BuscarGestionP.Size = new System.Drawing.Size(127, 39);
+            this.button_BuscarGestionP.TabIndex = 5;
+            this.button_BuscarGestionP.Text = "Buscar";
+            this.button_BuscarGestionP.UseVisualStyleBackColor = false;
+            // 
+            // txtbox_FiltrarTelefonoPedidos
+            // 
+            this.txtbox_FiltrarTelefonoPedidos.Location = new System.Drawing.Point(9, 38);
+            this.txtbox_FiltrarTelefonoPedidos.Name = "txtbox_FiltrarTelefonoPedidos";
+            this.txtbox_FiltrarTelefonoPedidos.Size = new System.Drawing.Size(237, 26);
+            this.txtbox_FiltrarTelefonoPedidos.TabIndex = 4;
+            this.txtbox_FiltrarTelefonoPedidos.Tag = "NoLimpiar";
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.groupBox8);
@@ -433,34 +462,6 @@
             this.button_CancelarPedido.Text = "Cancelar pedido ";
             this.button_CancelarPedido.UseVisualStyleBackColor = false;
             // 
-            // button_BuscarGestionP
-            // 
-            this.button_BuscarGestionP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button_BuscarGestionP.Location = new System.Drawing.Point(252, 29);
-            this.button_BuscarGestionP.Name = "button_BuscarGestionP";
-            this.button_BuscarGestionP.Size = new System.Drawing.Size(127, 39);
-            this.button_BuscarGestionP.TabIndex = 5;
-            this.button_BuscarGestionP.Text = "Buscar";
-            this.button_BuscarGestionP.UseVisualStyleBackColor = false;
-            // 
-            // txtbox_FiltrarTelefonoPedidos
-            // 
-            this.txtbox_FiltrarTelefonoPedidos.Location = new System.Drawing.Point(9, 38);
-            this.txtbox_FiltrarTelefonoPedidos.Name = "txtbox_FiltrarTelefonoPedidos";
-            this.txtbox_FiltrarTelefonoPedidos.Size = new System.Drawing.Size(237, 26);
-            this.txtbox_FiltrarTelefonoPedidos.TabIndex = 4;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.button_BuscarGestionP);
-            this.panel2.Controls.Add(this.txtbox_FiltrarTelefonoPedidos);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(3, 3);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1111, 79);
-            this.panel2.TabIndex = 8;
-            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
-            // 
             // FormPedidos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -487,12 +488,12 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             this.tabPage2.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.groupBox8.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.groupBox7.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }

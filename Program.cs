@@ -16,7 +16,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new |());
+            Application.Run(new FormMenuPrincipal());
         }
     }
 }
