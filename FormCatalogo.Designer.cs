@@ -44,7 +44,7 @@
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.txtbox_NombreSabor = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
+            this.cantidad_sabor_Estetico = new System.Windows.Forms.Label();
             this.txtboxCantidadStockSabor = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtbox_IngresarPrecioUnitarioEmpanadas = new System.Windows.Forms.TextBox();
@@ -227,7 +227,7 @@
             this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 54.63918F));
             this.tableLayoutPanel4.Controls.Add(this.txtbox_NombreSabor, 1, 0);
             this.tableLayoutPanel4.Controls.Add(this.label12, 0, 0);
-            this.tableLayoutPanel4.Controls.Add(this.label9, 0, 1);
+            this.tableLayoutPanel4.Controls.Add(this.cantidad_sabor_Estetico, 0, 1);
             this.tableLayoutPanel4.Controls.Add(this.txtboxCantidadStockSabor, 1, 1);
             this.tableLayoutPanel4.Controls.Add(this.label1, 0, 4);
             this.tableLayoutPanel4.Controls.Add(this.txtbox_IngresarPrecioUnitarioEmpanadas, 1, 4);
@@ -269,15 +269,15 @@
             this.label12.Text = "Nombre del sabor:";
             this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label9
+            // cantidad_sabor_Estetico
             // 
-            this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label9.Location = new System.Drawing.Point(3, 66);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(303, 84);
-            this.label9.TabIndex = 32;
-            this.label9.Text = "Cantidad de stock del sabor:";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.cantidad_sabor_Estetico.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cantidad_sabor_Estetico.Location = new System.Drawing.Point(3, 66);
+            this.cantidad_sabor_Estetico.Name = "cantidad_sabor_Estetico";
+            this.cantidad_sabor_Estetico.Size = new System.Drawing.Size(303, 84);
+            this.cantidad_sabor_Estetico.TabIndex = 32;
+            this.cantidad_sabor_Estetico.Text = "Cantidad de stock del sabor:";
+            this.cantidad_sabor_Estetico.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtboxCantidadStockSabor
             // 
@@ -329,6 +329,7 @@
             this.radioButton_Si_PrecioUnitario.Text = "Si";
             this.radioButton_Si_PrecioUnitario.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.radioButton_Si_PrecioUnitario.UseVisualStyleBackColor = true;
+            this.radioButton_Si_PrecioUnitario.CheckedChanged += new System.EventHandler(this.radioButton_Si_PrecioUnitario_CheckedChanged);
             // 
             // radioButton_No_PrecioUnitario
             // 
@@ -339,6 +340,7 @@
             this.radioButton_No_PrecioUnitario.TabStop = true;
             this.radioButton_No_PrecioUnitario.Text = "No";
             this.radioButton_No_PrecioUnitario.UseVisualStyleBackColor = true;
+            this.radioButton_No_PrecioUnitario.CheckedChanged += new System.EventHandler(this.radioButton_Si_PrecioUnitario_CheckedChanged);
             // 
             // txtbox_costoUnitario_de_Elaboracion
             // 
@@ -399,7 +401,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.TextBox txtbox_NombreSabor;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label cantidad_sabor_Estetico;
         private System.Windows.Forms.TextBox txtboxCantidadStockSabor;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtbox_IngresarPrecioUnitarioEmpanadas;
