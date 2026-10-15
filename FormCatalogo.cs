@@ -39,12 +39,16 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Por favor, ingrese un valor válido para el costo unitario de elaboración.");
                 return;
             }
-            if (!decimal.TryParse(txtbox_IngresarPrecioUnitarioEmpanadas.Text, NumberStyles.Any, cultura, out decimal precioUnitarioEmpanadas) || !decimal.TryParse(txtboxCantidadStockSabor.Text, NumberStyles.Any, cultura, out decimal stock) || !decimal.TryParse(txtbox_costoUnitario_de_Elaboracion.Text, NumberStyles.Any, cultura, out decimal costoUnitarioDeElaboracion))
+            if (!decimal.TryParse(txtbox_IngresarPrecioUnitarioEmpanadas.Text, NumberStyles.Any, cultura, out decimal precioUnitarioEmpanadas))
             {
                 MessageBox.Show("Por favor, utilice la coma (,) como separador decimal.");
                 return;
             }
-
+            if(!int.TryParse(txtboxCantidadStockSabor.Text, out int stock))
+            {
+                MessageBox.Show("Por favor, ingrese un valor válido para la cantidad de stock.");
+                return;
+            }
             using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
             {
                 string nombreSabor = txtbox_NombreSabor.Text.Trim();
