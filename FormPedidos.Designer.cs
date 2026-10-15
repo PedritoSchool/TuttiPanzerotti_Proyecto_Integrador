@@ -93,6 +93,7 @@
             this.button_GuardarPedido.TabIndex = 6;
             this.button_GuardarPedido.Text = "Guardar Pedido";
             this.button_GuardarPedido.UseVisualStyleBackColor = true;
+            this.button_GuardarPedido.Click += new System.EventHandler(this.button_GuardarPedido_Click);
             // 
             // groupBox6
             // 
@@ -153,7 +154,6 @@
             this.groupBox4.TabIndex = 4;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Armado del pedido";
-            this.groupBox4.Enter += new System.EventHandler(this.groupBox4_Enter);
             // 
             // groupBox2
             // 
@@ -188,6 +188,7 @@
             this.button_AgregarCyS_A_Lista.TabIndex = 8;
             this.button_AgregarCyS_A_Lista.Text = "✅ Agregar a la lista";
             this.button_AgregarCyS_A_Lista.UseVisualStyleBackColor = false;
+            this.button_AgregarCyS_A_Lista.Click += new System.EventHandler(this.button_AgregarCyS_A_Lista_Click);
             // 
             // numericUpDown_CantidadSabores
             // 
@@ -244,6 +245,7 @@
             this.button_MediaDocena.TabIndex = 7;
             this.button_MediaDocena.Text = "1/2 Docena";
             this.button_MediaDocena.UseVisualStyleBackColor = false;
+            this.button_MediaDocena.Click += new System.EventHandler(this.button_MediaDocena_Click);
             // 
             // button_1DocenaRapido
             // 
@@ -254,6 +256,7 @@
             this.button_1DocenaRapido.TabIndex = 6;
             this.button_1DocenaRapido.Text = "1 Docena";
             this.button_1DocenaRapido.UseVisualStyleBackColor = false;
+            this.button_1DocenaRapido.Click += new System.EventHandler(this.button_1DocenaRapido_Click);
             // 
             // numericUpDown_CantidadTotal
             // 
@@ -261,6 +264,7 @@
             this.numericUpDown_CantidadTotal.Name = "numericUpDown_CantidadTotal";
             this.numericUpDown_CantidadTotal.Size = new System.Drawing.Size(120, 26);
             this.numericUpDown_CantidadTotal.TabIndex = 5;
+            this.numericUpDown_CantidadTotal.ValueChanged += new System.EventHandler(this.numericUpDown_CantidadTotal_ValueChanged);
             // 
             // label3
             // 
@@ -303,6 +307,7 @@
             this.dataGridView_Carrito.RowTemplate.Height = 28;
             this.dataGridView_Carrito.Size = new System.Drawing.Size(430, 225);
             this.dataGridView_Carrito.TabIndex = 1;
+            this.dataGridView_Carrito.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView_Carrito_CellContentClick);
             // 
             // button1
             // 
@@ -355,6 +360,7 @@
             this.txtbox_NumeroTClienteRegistrarPedidos.Name = "txtbox_NumeroTClienteRegistrarPedidos";
             this.txtbox_NumeroTClienteRegistrarPedidos.Size = new System.Drawing.Size(198, 26);
             this.txtbox_NumeroTClienteRegistrarPedidos.TabIndex = 2;
+            this.txtbox_NumeroTClienteRegistrarPedidos.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbox_NumeroTClienteRegistrarPedidos_KeyPress);
             // 
             // tabPage2
             // 
@@ -368,7 +374,6 @@
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Gestión de pedidos";
             this.tabPage2.UseVisualStyleBackColor = true;
-            this.tabPage2.Click += new System.EventHandler(this.tabPage2_Click);
             // 
             // panel2
             // 
@@ -379,7 +384,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1111, 79);
             this.panel2.TabIndex = 8;
-            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // button_BuscarGestionP
             // 
@@ -429,7 +433,6 @@
             this.dataGridView2.RowTemplate.Height = 28;
             this.dataGridView2.Size = new System.Drawing.Size(900, 564);
             this.dataGridView2.TabIndex = 0;
-            this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
             // 
             // groupBox7
             // 
