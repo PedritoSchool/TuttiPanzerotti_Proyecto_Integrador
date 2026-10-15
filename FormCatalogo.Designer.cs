@@ -108,6 +108,7 @@
             this.dataGridView1.Size = new System.Drawing.Size(566, 596);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            this.dataGridView1.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dataGridView1_DataBindingComplete);
             // 
             // groupBox1
             // 
@@ -128,6 +129,7 @@
             this.txtbox_BuscarSabor.Size = new System.Drawing.Size(286, 26);
             this.txtbox_BuscarSabor.TabIndex = 1;
             this.txtbox_BuscarSabor.Tag = "NoLimpiar";
+            this.txtbox_BuscarSabor.TextChanged += new System.EventHandler(this.txtbox_BuscarSabor_TextChanged);
             // 
             // tableLayoutPanel2
             // 
@@ -186,6 +188,7 @@
             this.button_EliminarSabor.TabIndex = 35;
             this.button_EliminarSabor.Text = "Eliminar";
             this.button_EliminarSabor.UseVisualStyleBackColor = false;
+            this.button_EliminarSabor.Click += new System.EventHandler(this.button_EliminarSabor_Click);
             // 
             // button_CancelarSabor
             // 

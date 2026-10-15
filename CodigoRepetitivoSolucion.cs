@@ -93,12 +93,12 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             return resultado.Trim().ToLowerInvariant();
         }
 
-        public static void CargarDatosGrilla(DataGridView dataGridView, string consultaSQL)
+        public static void CargarDatosGrilla(DataGridView dataGridView, string consultaSQL,params SQLiteParameter[] parametros)
         {
             using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
                 using (SQLiteCommand comando = new SQLiteCommand(consultaSQL, conexion))
-                {
+                { comando.Parameters.AddRange(parametros);
                     using (SQLiteDataAdapter adaptador = new SQLiteDataAdapter(comando))
                     {
                         DataTable tabla = new DataTable();
