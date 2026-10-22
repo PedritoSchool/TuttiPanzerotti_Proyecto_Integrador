@@ -28,6 +28,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
 
         }
+        private ClientesModulo clientes = new ClientesModulo();
         private void FormPedidos_Load(object sender, EventArgs e)
         {
             cargarSaboresEnComboBox();
@@ -59,6 +60,14 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
             int stock = ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString()));
             MessageBox.Show("Stock disponible: " + stock.ToString(), "Stock", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string sql = "SELECT * FROM PEDIDOS WHERE ESTADO = 'Pendiente'";
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+            {
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                {
+                  
+                }
+            }
         }
 
         private void txtbox_NumeroTClienteRegistrarPedidos_KeyPress(object sender, KeyPressEventArgs e)
@@ -170,13 +179,13 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void button_AgregarCyS_A_Lista_Click(object sender, EventArgs e)
         {
-            if(comboBox_Sabores.SelectedValue == null)
+            if (comboBox_Sabores.SelectedValue == null)
             {
                 MessageBox.Show("Por favor, seleccione un sabor antes de agregarlo a la lista.", "Sabor no seleccionado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int cantidad = (int)numericUpDown_CantidadTotal.Value;
+            int cantidad = (int)numericUpDown_CantidadSabores.Value;
 
             if (cantidad <= 0)
             {
@@ -189,14 +198,81 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-          
+            if (numericUpDown_CantidadTotal.Value <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser mayor que cero.", "Cantidad inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            
+            if (SumarCarrito() + cantidad > numericUpDown_CantidadTotal.Value)
+            {
+                MessageBox.Show("La cantidad solicitada excede el límite total.", "Límite excedido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            dataGridView_Carrito.Rows.Add(comboBox_Sabores.SelectedValue, comboBox_Sabores.Text, cantidad);
+            numericUpDown_CantidadTotal.Enabled = SumarCarrito() == 0;
+            button_1DocenaRapido.Enabled = SumarCarrito() == 0;
+            button_MediaDocena.Enabled = SumarCarrito() == 0;
+            lbl_EstadoActualCantidadEmpanada.Text =$"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
+
         }
 
+
+
+        private int SumarCarrito()
+        {
+            int total = 0;
+            foreach (DataGridViewRow row in dataGridView_Carrito.Rows)
+            {
+                if (row.Cells[2].Value != null && int.TryParse(row.Cells[2].Value.ToString(), out int cantidad))
+                {
+                    total += cantidad;
+                }
+            }
+            return total;
+        }
         private void dataGridView_Carrito_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             dataGridView_Carrito.Rows.Add("idSabor", "Nombre del sabor", "Cantidad");
         }
+        private int idClienteEncontrado = 0;
+
+        private void txtbox_NumeroTClienteRegistrarPedidos_Leave(object sender, EventArgs e)
+        {
+            string telefono = txtbox_NumeroTClienteRegistrarPedidos.Text.Trim();
+            if (telefono == "")
+            {
+                return;
+            }
+            try
+            {
+                DataRow cliente = clientes.BuscarPorTelefono(telefono);
+                if (cliente != null)
+                {
+                    idClienteEncontrado = Convert.ToInt32(cliente["idCliente"]);
+                    txtbox_Nombre.Text = cliente["Nombre"].ToString();
+                    txtbox_Apellido.Text = cliente["Apellido"].ToString();
+                    txtbox_Direccion.Text = cliente["Direccion"].ToString();
+
+                    txtbox_Nombre.ReadOnly = true;
+                    txtbox_Apellido.ReadOnly = true;
+                    txtbox_Direccion.ReadOnly = true;
+                }
+                else
+                {
+                    idClienteEncontrado = 0;
+                    txtbox_Nombre.ReadOnly = false;
+                    txtbox_Apellido.ReadOnly = false;
+                    txtbox_Direccion.ReadOnly = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message} ");
+            }
+            }
+        }
     }
-}
+
 
 //CREO QUE LA ACTIVIDAD ES DECIR CÓMO LE DARÍAMOS INTERNET A UNA ZONA DE 25 CUADRAS Y DARLE CONECTIVIDAD A CADA CASA. Elegir una o varias tecnologías para hacer la conexio

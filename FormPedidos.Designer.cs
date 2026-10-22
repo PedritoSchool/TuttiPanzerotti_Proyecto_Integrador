@@ -49,6 +49,9 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.button_BorrarFila = new System.Windows.Forms.Button();
             this.dataGridView_Carrito = new System.Windows.Forms.DataGridView();
+            this.idSabor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.button1 = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.txtbox_Direccion = new System.Windows.Forms.TextBox();
@@ -300,6 +303,10 @@
             // dataGridView_Carrito
             // 
             this.dataGridView_Carrito.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView_Carrito.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.idSabor,
+            this.Nombre,
+            this.Cantidad});
             this.dataGridView_Carrito.Location = new System.Drawing.Point(9, 25);
             this.dataGridView_Carrito.Name = "dataGridView_Carrito";
             this.dataGridView_Carrito.ReadOnly = true;
@@ -308,6 +315,31 @@
             this.dataGridView_Carrito.Size = new System.Drawing.Size(430, 225);
             this.dataGridView_Carrito.TabIndex = 1;
             this.dataGridView_Carrito.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView_Carrito_CellContentClick);
+            // 
+            // idSabor
+            // 
+            this.idSabor.HeaderText = "idSabor";
+            this.idSabor.MinimumWidth = 8;
+            this.idSabor.Name = "idSabor";
+            this.idSabor.ReadOnly = true;
+            this.idSabor.Visible = false;
+            this.idSabor.Width = 150;
+            // 
+            // Nombre
+            // 
+            this.Nombre.HeaderText = "Nombre";
+            this.Nombre.MinimumWidth = 8;
+            this.Nombre.Name = "Nombre";
+            this.Nombre.ReadOnly = true;
+            this.Nombre.Width = 150;
+            // 
+            // Cantidad
+            // 
+            this.Cantidad.HeaderText = "Cantidad";
+            this.Cantidad.MinimumWidth = 8;
+            this.Cantidad.Name = "Cantidad";
+            this.Cantidad.ReadOnly = true;
+            this.Cantidad.Width = 150;
             // 
             // button1
             // 
@@ -361,6 +393,7 @@
             this.txtbox_NumeroTClienteRegistrarPedidos.Size = new System.Drawing.Size(198, 26);
             this.txtbox_NumeroTClienteRegistrarPedidos.TabIndex = 2;
             this.txtbox_NumeroTClienteRegistrarPedidos.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtbox_NumeroTClienteRegistrarPedidos_KeyPress);
+            this.txtbox_NumeroTClienteRegistrarPedidos.Leave += new System.EventHandler(this.txtbox_NumeroTClienteRegistrarPedidos_Leave);
             // 
             // tabPage2
             // 
@@ -539,5 +572,8 @@
         private System.Windows.Forms.GroupBox groupBox8;
         private System.Windows.Forms.DataGridView dataGridView2;
         private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idSabor;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
     }
 }

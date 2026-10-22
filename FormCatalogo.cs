@@ -44,47 +44,59 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Por favor, utilice la coma (,) como separador decimal.");
                 return;
             }
-
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
+            try
             {
-                string nombreSabor = txtbox_NombreSabor.Text.Trim();
-                using (SQLiteCommand csaborexistente = new SQLiteCommand("SELECT Nombre FROM Sabores", conexion))
+
+
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
                 {
-                    using (SQLiteDataReader lector = csaborexistente.ExecuteReader())
+                    string nombreSabor = txtbox_NombreSabor.Text.Trim();
+                    using (SQLiteCommand csaborexistente = new SQLiteCommand("SELECT Nombre FROM Sabores", conexion))
                     {
-                        while (lector.Read())
+                        using (SQLiteDataReader lector = csaborexistente.ExecuteReader())
                         {
-                            string nombreExistente = lector.GetString(0);
-                            if (CodigoRepetitivoSolucion.normalizarTexto(nombreSabor).Equals(CodigoRepetitivoSolucion.normalizarTexto(nombreExistente), StringComparison.OrdinalIgnoreCase))
+                            while (lector.Read())
                             {
-                                MessageBox.Show("El sabor ya existe.");
-                                return;
+                                string nombreExistente = lector.GetString(0);
+                                if (CodigoRepetitivoSolucion.normalizarTexto(nombreSabor).Equals(CodigoRepetitivoSolucion.normalizarTexto(nombreExistente), StringComparison.OrdinalIgnoreCase))
+                                {
+                                    MessageBox.Show("El sabor ya existe.");
+                                    return;
+                                }
                             }
                         }
                     }
-                }
 
-                string sql = "INSERT INTO Sabores (Nombre, CostoUnitario,CostoUnitarioEmpanadas,Stock,Estado) VALUES (@NombreSabor, @CostoUnitario,@CostoUnitarioEmpanadas,@Stock,'Activo')";
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
-                {
-                    comando.Parameters.AddWithValue("@NombreSabor", nombreSabor);
-                    comando.Parameters.AddWithValue("@CostoUnitario", costoUnitario);
-                    comando.Parameters.AddWithValue("@CostoUnitarioEmpanadas", precioUnitarioEmpanadas);
-                    comando.Parameters.AddWithValue("@Stock", stock);
-                    int filasAfectadas = comando.ExecuteNonQuery();
-                    if (filasAfectadas > 0)
+                    string sql = "INSERT INTO Sabores (Nombre, CostoUnitario,CostoUnitarioEmpanadas,Stock,Estado) VALUES (@NombreSabor, @CostoUnitario,@CostoUnitarioEmpanadas,@Stock,'Activo')";
+                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                     {
-                        MessageBox.Show("Sabor registrado correctamente.");
-                        ReiniciarFormulario();
+                        comando.Parameters.AddWithValue("@NombreSabor", nombreSabor);
+                        comando.Parameters.AddWithValue("@CostoUnitario", costoUnitario);
+                        comando.Parameters.AddWithValue("@CostoUnitarioEmpanadas", precioUnitarioEmpanadas);
+                        comando.Parameters.AddWithValue("@Stock", stock);
+                        int filasAfectadas = comando.ExecuteNonQuery();
+                        if (filasAfectadas > 0)
+                        {
+                            MessageBox.Show("Sabor registrado correctamente.");
+                            ReiniciarFormulario();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Error al registrar el sabor.");
+                        }
                     }
-                    else
-                    {
-                        MessageBox.Show("Error al registrar el sabor.");
-                    }
-                }
 
+                }
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
             }
-            CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
+
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error interno al guardar en la base de datos: {ex.Message}");
+            }
+
+
+          
         }
         #endregion
         #region Validaciones - Eventos KeyPress
@@ -164,69 +176,77 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Por favor, ingrese un valor válido para la cantidad de stock.");
                 return;
             }
-
-            if (radioButton_Si_PrecioUnitario.Checked)
+            try
             {
-
-                if (!decimal.TryParse(txtbox_costoUnitario_de_Elaboracion.Text, NumberStyles.Any, cultura, out decimal costoUnitario) || !decimal.TryParse(txtbox_IngresarPrecioUnitarioEmpanadas.Text, NumberStyles.Any, cultura, out decimal precioUnitarioEmpanadas))
+                if (radioButton_Si_PrecioUnitario.Checked)
                 {
-                    MessageBox.Show("Por favor, ingrese valores válidos, debe usar la coma (,) como separador decimal.");
-                    return;
-                }
 
-                string sql;
-
-                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
-                {
-                    sql = "UPDATE Sabores SET Nombre = @Nombre, CostoUnitario = @CostoUnitario, CostoUnitarioEmpanadas = @CostoUnitarioEmpanadas, Stock = Stock + @Stock WHERE idSabor = @idSabor AND STOCK + @Stock >= 0";
-                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                    if (!decimal.TryParse(txtbox_costoUnitario_de_Elaboracion.Text, NumberStyles.Any, cultura, out decimal costoUnitario) || !decimal.TryParse(txtbox_IngresarPrecioUnitarioEmpanadas.Text, NumberStyles.Any, cultura, out decimal precioUnitarioEmpanadas))
                     {
-                        comando.Parameters.AddWithValue("@Nombre", nombre);
-                        comando.Parameters.AddWithValue("@CostoUnitario", costoUnitario);
-                        comando.Parameters.AddWithValue("@CostoUnitarioEmpanadas", precioUnitarioEmpanadas);
-                        comando.Parameters.AddWithValue("@Stock", stockaSumar);
-                        comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
-                        int filasAfectadas = comando.ExecuteNonQuery();
-                        if (filasAfectadas > 0)
+                        MessageBox.Show("Por favor, ingrese valores válidos, debe usar la coma (,) como separador decimal.");
+                        return;
+                    }
+
+                    string sql;
+
+                    using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                    {
+                        sql = "UPDATE Sabores SET Nombre = @Nombre, CostoUnitario = @CostoUnitario, CostoUnitarioEmpanadas = @CostoUnitarioEmpanadas, Stock = Stock + @Stock WHERE idSabor = @idSabor AND STOCK + @Stock >= 0";
+                        using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                         {
-                            MessageBox.Show("Sabor modificado correctamente.");
-                            ReiniciarFormulario();
-                        }
-                        else
-                        {
-                            MessageBox.Show("No se pudo modificar el sabor. Si esta intentando restar stock, asegúrese de que no reste mas de lo que se encuentre disponible.");
+                            comando.Parameters.AddWithValue("@Nombre", nombre);
+                            comando.Parameters.AddWithValue("@CostoUnitario", costoUnitario);
+                            comando.Parameters.AddWithValue("@CostoUnitarioEmpanadas", precioUnitarioEmpanadas);
+                            comando.Parameters.AddWithValue("@Stock", stockaSumar);
+                            comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
+                            int filasAfectadas = comando.ExecuteNonQuery();
+                            if (filasAfectadas > 0)
+                            {
+                                MessageBox.Show("Sabor modificado correctamente.");
+                                ReiniciarFormulario();
+                            }
+                            else
+                            {
+                                MessageBox.Show("No se pudo modificar el sabor. Si esta intentando restar stock, asegúrese de que no reste mas de lo que se encuentre disponible.");
+                            }
                         }
                     }
                 }
-            }
-            else if (radioButton_No_PrecioUnitario.Checked)
-            {
-                string sql = "UPDATE Sabores SET Nombre = @Nombre, Stock = Stock + @Stock WHERE idSabor = @idSabor AND Stock + @Stock >= 0";
-                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                else if (radioButton_No_PrecioUnitario.Checked)
                 {
-                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                    string sql = "UPDATE Sabores SET Nombre = @Nombre, Stock = Stock + @Stock WHERE idSabor = @idSabor AND Stock + @Stock >= 0";
+                    using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
                     {
-                        comando.Parameters.AddWithValue("@Nombre", nombre);
-                        comando.Parameters.AddWithValue("@Stock", stockaSumar);
-                        comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
-                        int filasAfectadas = comando.ExecuteNonQuery();
-                        if (filasAfectadas > 0)
+                        using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                         {
-                            MessageBox.Show("Sabor modificado correctamente.");
-                            ReiniciarFormulario();
-                        }
-                        else
-                        {
-                            MessageBox.Show("No se pudo modificar el sabor. Si esta intentando restar stock, asegúrese de que no reste mas de lo que se encuentre disponible.");
+                            comando.Parameters.AddWithValue("@Nombre", nombre);
+                            comando.Parameters.AddWithValue("@Stock", stockaSumar);
+                            comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
+                            int filasAfectadas = comando.ExecuteNonQuery();
+                            if (filasAfectadas > 0)
+                            {
+                                MessageBox.Show("Sabor modificado correctamente.");
+                                ReiniciarFormulario();
+                            }
+                            else
+                            {
+                                MessageBox.Show("No se pudo modificar el sabor. Si esta intentando restar stock, asegúrese de que no reste mas de lo que se encuentre disponible.");
 
+                            }
                         }
                     }
+
                 }
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
+            }
 
             }
-            CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
-
-        }
+              
+        
         #endregion
         #region Grilla 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -296,6 +316,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void button_EliminarSabor_Click(object sender, EventArgs e)
         {
+           
             if (idSaborSeleccionado == 0)
             {
                 MessageBox.Show("Por favor, seleccione un sabor para eliminar.");
@@ -306,49 +327,62 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             {
                 return;
             }
-
-            string sql = "UPDATE Sabores SET Estado = 'Inactivo' WHERE idSabor = @idSabor";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+            try
             {
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                string sql = "UPDATE Sabores SET Estado = 'Inactivo' WHERE idSabor = @idSabor";
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
                 {
-                    comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
-                    int filasAfectadas = comando.ExecuteNonQuery();
-                    if (filasAfectadas > 0)
+                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                     {
-                        MessageBox.Show("Sabor eliminado correctamente.");
-                        ReiniciarFormulario();
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se pudo eliminar el sabor.");
+                        comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
+                        int filasAfectadas = comando.ExecuteNonQuery();
+                        if (filasAfectadas > 0)
+                        {
+                            MessageBox.Show("Sabor eliminado correctamente.");
+                            ReiniciarFormulario();
+                        }
+                        else
+                        {
+                            MessageBox.Show("No se pudo eliminar el sabor.");
+                        }
                     }
                 }
+                dataGridView1.ClearSelection();
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
             }
-            dataGridView1.ClearSelection();
-            CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
+            catch (Exception ex) 
+            {
+                MessageBox.Show($"Error interno en la base de datos:Error {ex.Message}");
+            }
         }
 
         private void txtbox_BuscarSabor_TextChanged(object sender, EventArgs e)
         {
-            string busqueda = txtbox_BuscarSabor.Text.Trim();
-            if (busqueda == "Buscar sabor...")
+            try
             {
-                busqueda = "";
-            }
-            string sql = "SELECT * FROM Sabores WHERE Estado = 'Activo' AND Nombre LIKE @Busqueda";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
-            {
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                string busqueda = txtbox_BuscarSabor.Text.Trim();
+                if (busqueda == "Buscar sabor...")
                 {
-                    comando.Parameters.AddWithValue("@Busqueda", "%" + busqueda + "%");
-                    using (SQLiteDataAdapter adaptador = new SQLiteDataAdapter(comando))
+                    busqueda = "";
+                }
+                string sql = "SELECT * FROM Sabores WHERE Estado = 'Activo' AND Nombre LIKE @Busqueda";
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                {
+                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                     {
-                        DataTable tabla = new DataTable();
-                        adaptador.Fill(tabla);
-                        dataGridView1.DataSource = tabla;
+                        comando.Parameters.AddWithValue("@Busqueda", "%" + busqueda + "%");
+                        using (SQLiteDataAdapter adaptador = new SQLiteDataAdapter(comando))
+                        {
+                            DataTable tabla = new DataTable();
+                            adaptador.Fill(tabla);
+                            dataGridView1.DataSource = tabla;
+                        }
                     }
                 }
+            }
+            catch 
+            {
+                dataGridView1.DataSource = null;
             }
         }
 
