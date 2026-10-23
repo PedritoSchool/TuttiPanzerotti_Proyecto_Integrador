@@ -10,28 +10,28 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 {
     public class ClientesModulo
     {
-        public bool ExisteCliente(string numerotelefono, int idexcluir = 0) 
+        public bool ExisteCliente(string numerotelefono, int idexcluir = 0)
         {
             string sql = "SELECT COUNT (*) FROM CLIENTES WHERE NumeroDeTelefono = @Telefono AND idCliente <> @idExcluir";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) 
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
 
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion)) 
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                 {
                     comando.Parameters.AddWithValue("@Telefono", numerotelefono);
                     comando.Parameters.AddWithValue("@idExcluir", idexcluir);
                     int cantidad = Convert.ToInt32(comando.ExecuteScalar());
-                    return cantidad > 0; 
+                    return cantidad > 0;
                 }
             }
         }
 
-        public bool RegistrarCliente(string nombre, string telefono, string direccion) 
+        public bool RegistrarCliente(string nombre, string telefono, string direccion)
         {
-            string sql = "INSERT INTO Clientes (Nombre,NumeroDeTelefono,Direccion,Estado) VALUES (@Nombre,@Telefono,@Direccion, 'Activo')";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) 
+            string sql = "INSERT INTO Clientes (Nombre,NumeroDeTelefono,Direccion,Estado) VALUES (@Nombre,@Telefono,@Direccion,'Activo')";
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion)) 
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                 {
                     comando.Parameters.AddWithValue("@Nombre", nombre);
                     comando.Parameters.AddWithValue("@Telefono", telefono);
@@ -41,15 +41,15 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
-        public DataRow BuscarPorTelefono(string telefono) 
+        public DataRow BuscarPorTelefono(string telefono)
         {
-            string sql = "SELECT idCLiente, Nombre,Apellido,Direccion FROM Clientes WHERE Telefono = @Telefono AND Estado =´Activo´";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) 
+            string sql = "SELECT idCLiente, Nombre,Apellido,Direccion FROM Clientes WHERE NumeroDeTelefono = @Telefono AND Estado ='Activo'";
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion)) 
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                 {
                     comando.Parameters.AddWithValue("@Telefono", telefono);
-                    using (SQLiteDataAdapter adaptador = new SQLiteDataAdapter(comando)) 
+                    using (SQLiteDataAdapter adaptador = new SQLiteDataAdapter(comando))
                     {
                         DataTable tabla = new DataTable();
                         adaptador.Fill(tabla);
@@ -59,5 +59,21 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
+    
+     public int RegistrarYObtenerId(string nombre, string apellido, string telefono, string direccion, SQLiteConnection conexion, SQLiteTransaction transaccion)
+        {
+            string sql = "INSERT INTO Clientes (Nombre,Apellido,NumeroDeTelefono,Direccion,Estado)" +
+                 "VALUES (@Nombre,@Apellido,@Telefono,@Direccion,'Activo');" +
+                 "SELECT last_insert_rowid();";
+            using (SQLiteCommand comando = new SQLiteCommand(sql, conexion, transaccion))
+            {
+                comando.Parameters.AddWithValue("@Nombre", nombre);
+                comando.Parameters.AddWithValue("@Apellido", apellido);
+                comando.Parameters.AddWithValue("@Telefono", telefono);
+                comando.Parameters.AddWithValue("@Direccion", direccion);
+                return Convert.ToInt32(comando.ExecuteScalar());
+            }
+
+        }
     }
-}
+    }

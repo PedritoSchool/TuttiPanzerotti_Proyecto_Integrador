@@ -58,15 +58,57 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Por favor, seleccione un sabor.", "Sabor no seleccionado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            int stock = ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString()));
-            MessageBox.Show("Stock disponible: " + stock.ToString(), "Stock", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            string sql = "SELECT * FROM PEDIDOS WHERE ESTADO = 'Pendiente'";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+            try
             {
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+
+
+                int stock = ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString()));
+
+                string sql = "SELECT * FROM PEDIDOS WHERE ESTADO = 'Pendiente'";
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
                 {
-                  
+                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                    {
+
+                    }
                 }
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
+            }
+            try
+            {
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                using (SQLiteTransaction transaccion = conexion.BeginTransaction()) 
+                {
+                    try
+                    {
+                        int idCliente = idClienteEncontrado;
+                        if (idCliente == 0)
+                        {
+                            idCliente = clientes.RegistrarYObtenerId(txtbox_Nombre.Text, txtbox_Apellido.Text, txtbox_NumeroTClienteRegistrarPedidos.Text, txtbox_Direccion.Text, conexion, transaccion);
+                        }
+                        transaccion.Commit();
+                    }
+                    catch 
+                    {
+                        transaccion.Rollback();
+                        throw;
+                    }
+                }
+                MessageBox.Show("Pedido registrado exitosamente");
+                CodigoRepetitivoSolucion.LimpiarCampos(this);
+                CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_NumeroTClienteRegistrarPedidos, "Numero de telefono", false);
+                CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Nombre, "Nombre", false);
+                CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Direccion, "Dirección", false);
+                CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Apellido, "Apellido", false);
+                CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_FiltrarTelefonoPedidos, "Buscar por Teléfono...", false);
+                dataGridView_Carrito.Rows.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
             }
         }
 
@@ -124,10 +166,10 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             using (SQLiteConnection sqlcon = ConexionBD.ObtenerConexion())
             {
-                string query = "INSERT INTO Clientes (NumeroTelefono, Nombre, Apellido, Direccion) VALUES (@NumeroTelefono, @Nombre, @Apellido, @Direccion)";
+                string query = "INSERT INTO Clientes (NumeroDeTelefono, Nombre, Apellido, Direccion) VALUES (@NumeroDeTelefono, @Nombre, @Apellido, @Direccion)";
                 using (SQLiteCommand cmd = new SQLiteCommand(query, sqlcon))
                 {
-                    cmd.Parameters.AddWithValue("@NumeroTelefono", numeroTelefono);
+                    cmd.Parameters.AddWithValue("@NumeroDeTelefono", numeroTelefono);
                     cmd.Parameters.AddWithValue("@Nombre", nombre);
                     cmd.Parameters.AddWithValue("@Apellido", apellido);
                     cmd.Parameters.AddWithValue("@Direccion", direccion);
@@ -160,11 +202,14 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void numericUpDown_CantidadTotal_ValueChanged(object sender, EventArgs e)
         {
-            if (ObtenerStockGeneral(int.Parse(comboBox_Sabores.SelectedValue.ToString())) < 0)
+            if (comboBox_Sabores.SelectedValue != null && int.TryParse(comboBox_Sabores.SelectedValue.ToString(), out int idSabor))
             {
-                MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
 
+                if (ObtenerStockGeneral(int.Parse(comboBox_Sabores.SelectedValue.ToString())) < 0)
+                {
+                    MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
         }
 
         private void button_1DocenaRapido_Click(object sender, EventArgs e)
@@ -216,9 +261,6 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             lbl_EstadoActualCantidadEmpanada.Text =$"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
 
         }
-
-
-
         private int SumarCarrito()
         {
             int total = 0;
@@ -243,6 +285,11 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             if (telefono == "")
             {
                 return;
+            }
+            if(string.IsNullOrEmpty(telefono) || telefono == "Numero de telefono")
+            {
+                return;
+                    
             }
             try
             {
@@ -271,6 +318,8 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show($"Error interno en la base de datos: {ex.Message} ");
             }
             }
+
+       
         }
     }
 
