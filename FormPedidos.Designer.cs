@@ -52,6 +52,8 @@
             this.idSabor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Nombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Cantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PrecioUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Subtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.button1 = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.txtbox_Direccion = new System.Windows.Forms.TextBox();
@@ -64,7 +66,7 @@
             this.txtbox_FiltrarTelefonoPedidos = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox8 = new System.Windows.Forms.GroupBox();
-            this.dataGridView2 = new System.Windows.Forms.DataGridView();
+            this.dataGridView_Pedidos = new System.Windows.Forms.DataGridView();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.button_ModificarPedido = new System.Windows.Forms.Button();
             this.button_CancelarPedido = new System.Windows.Forms.Button();
@@ -83,7 +85,7 @@
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.groupBox8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_Pedidos)).BeginInit();
             this.groupBox7.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -299,6 +301,7 @@
             this.button_BorrarFila.TabIndex = 2;
             this.button_BorrarFila.Text = "Borrar fila";
             this.button_BorrarFila.UseVisualStyleBackColor = false;
+            this.button_BorrarFila.Click += new System.EventHandler(this.button_BorrarFila_Click);
             // 
             // dataGridView_Carrito
             // 
@@ -306,15 +309,17 @@
             this.dataGridView_Carrito.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.idSabor,
             this.Nombre,
-            this.Cantidad});
+            this.Cantidad,
+            this.PrecioUnit,
+            this.Subtotal});
             this.dataGridView_Carrito.Location = new System.Drawing.Point(9, 25);
             this.dataGridView_Carrito.Name = "dataGridView_Carrito";
             this.dataGridView_Carrito.ReadOnly = true;
             this.dataGridView_Carrito.RowHeadersWidth = 62;
             this.dataGridView_Carrito.RowTemplate.Height = 28;
+            this.dataGridView_Carrito.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView_Carrito.Size = new System.Drawing.Size(430, 225);
             this.dataGridView_Carrito.TabIndex = 1;
-            this.dataGridView_Carrito.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView_Carrito_CellContentClick);
             // 
             // idSabor
             // 
@@ -340,6 +345,22 @@
             this.Cantidad.Name = "Cantidad";
             this.Cantidad.ReadOnly = true;
             this.Cantidad.Width = 150;
+            // 
+            // PrecioUnit
+            // 
+            this.PrecioUnit.HeaderText = "Precio Unit.";
+            this.PrecioUnit.MinimumWidth = 8;
+            this.PrecioUnit.Name = "PrecioUnit";
+            this.PrecioUnit.ReadOnly = true;
+            this.PrecioUnit.Width = 150;
+            // 
+            // Subtotal
+            // 
+            this.Subtotal.HeaderText = "Subtotal";
+            this.Subtotal.MinimumWidth = 8;
+            this.Subtotal.Name = "Subtotal";
+            this.Subtotal.ReadOnly = true;
+            this.Subtotal.Width = 150;
             // 
             // button1
             // 
@@ -446,7 +467,7 @@
             // 
             // groupBox8
             // 
-            this.groupBox8.Controls.Add(this.dataGridView2);
+            this.groupBox8.Controls.Add(this.dataGridView_Pedidos);
             this.groupBox8.Dock = System.Windows.Forms.DockStyle.Left;
             this.groupBox8.Location = new System.Drawing.Point(0, 0);
             this.groupBox8.Name = "groupBox8";
@@ -455,17 +476,17 @@
             this.groupBox8.TabStop = false;
             this.groupBox8.Text = "Pedidos";
             // 
-            // dataGridView2
+            // dataGridView_Pedidos
             // 
-            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView2.Location = new System.Drawing.Point(3, 22);
-            this.dataGridView2.Name = "dataGridView2";
-            this.dataGridView2.ReadOnly = true;
-            this.dataGridView2.RowHeadersWidth = 62;
-            this.dataGridView2.RowTemplate.Height = 28;
-            this.dataGridView2.Size = new System.Drawing.Size(900, 564);
-            this.dataGridView2.TabIndex = 0;
+            this.dataGridView_Pedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView_Pedidos.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridView_Pedidos.Location = new System.Drawing.Point(3, 22);
+            this.dataGridView_Pedidos.Name = "dataGridView_Pedidos";
+            this.dataGridView_Pedidos.ReadOnly = true;
+            this.dataGridView_Pedidos.RowHeadersWidth = 62;
+            this.dataGridView_Pedidos.RowTemplate.Height = 28;
+            this.dataGridView_Pedidos.Size = new System.Drawing.Size(900, 564);
+            this.dataGridView_Pedidos.TabIndex = 0;
             // 
             // groupBox7
             // 
@@ -487,6 +508,7 @@
             this.button_ModificarPedido.TabIndex = 1;
             this.button_ModificarPedido.Text = "Modificar";
             this.button_ModificarPedido.UseVisualStyleBackColor = false;
+            this.button_ModificarPedido.Click += new System.EventHandler(this.button_ModificarPedido_Click);
             // 
             // button_CancelarPedido
             // 
@@ -528,7 +550,7 @@
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.groupBox8.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_Pedidos)).EndInit();
             this.groupBox7.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -570,10 +592,12 @@
         private System.Windows.Forms.GroupBox groupBox7;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox8;
-        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.DataGridView dataGridView_Pedidos;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridViewTextBoxColumn idSabor;
         private System.Windows.Forms.DataGridViewTextBoxColumn Nombre;
         private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PrecioUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Subtotal;
     }
 }

@@ -5,6 +5,7 @@ using System.Data.SQLite;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace TuttiPanzerotti_Proyecto_Integrador
 {
@@ -26,16 +27,18 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
-        public bool RegistrarCliente(string nombre, string telefono, string direccion)
+        public bool RegistrarCliente(string nombre, string apellido,string telefono, string direccion)
         {
-            string sql = "INSERT INTO Clientes (Nombre,NumeroDeTelefono,Direccion,Estado) VALUES (@Nombre,@Telefono,@Direccion,'Activo')";
+            string sql = "INSERT INTO Clientes (Nombre,Apellido,NumeroDeTelefono,Direccion,Estado) VALUES (@Nombre,@Apellido,@Telefono,@Direccion,'Activo')";
             using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
+                MessageBox.Show("Dato?");
                 using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                 {
                     comando.Parameters.AddWithValue("@Nombre", nombre);
                     comando.Parameters.AddWithValue("@Telefono", telefono);
                     comando.Parameters.AddWithValue("@Direccion", direccion);
+                    comando.Parameters.AddWithValue("@Apellido", apellido);
                     return comando.ExecuteNonQuery() > 0;
                 }
             }
@@ -74,6 +77,23 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 return Convert.ToInt32(comando.ExecuteScalar());
             }
 
+        }
+        public bool ModificarCliente(string nombre, string apellido, string telefono, string direccion,int idcliente)
+        {
+            string sql = "UPDATE Clientes SET Nombre = @Nombre,Apellido = @Apellido, NumeroDeTelefono = @Telefono,Direccion = @Direccion WHERE idCliente = @idCliente";
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+            {
+                MessageBox.Show("Dato?");
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                {
+                    comando.Parameters.AddWithValue("@Nombre", nombre);
+                    comando.Parameters.AddWithValue("@Telefono", telefono);
+                    comando.Parameters.AddWithValue("@Direccion", direccion);
+                    comando.Parameters.AddWithValue("@Apellido", apellido);
+                    comando.Parameters.AddWithValue("@idCliente", idcliente);  
+                    return comando.ExecuteNonQuery() > 0;
+                }
+            }
         }
     }
     }

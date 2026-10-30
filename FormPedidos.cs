@@ -24,14 +24,19 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Direccion, "Dirección", false);
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Apellido, "Apellido", false);
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_FiltrarTelefonoPedidos, "Buscar por Teléfono...", false);
+            dataGridView_Carrito.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView_Pedidos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
 
 
         }
         private ClientesModulo clientes = new ClientesModulo();
+        private int idPedidoEnEdicion = 0;
+        private bool cargandoPedidoParaEditar = false;
         private void FormPedidos_Load(object sender, EventArgs e)
         {
             cargarSaboresEnComboBox();
+            CargarPedidosEnGrilla();
         }
 
 
@@ -48,39 +53,21 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("La cantidad debe ser mayor que cero.", "Cantidad inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (numericUpDown_CantidadTotal.Value > ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString())))
+            if (dataGridView_Carrito.Rows.Count == 0 || (dataGridView_Carrito.Rows.Count == 1 && dataGridView_Carrito.Rows[0].IsNewRow))
             {
-                MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("El carrito de compras esta vacio. Debe agregar al menos un sabor", "Carrito Vacio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (comboBox_Sabores.SelectedValue == null)
+
+            if (SumarCarrito() != numericUpDown_CantidadTotal.Value)
             {
-                MessageBox.Show("Por favor, seleccione un sabor.", "Sabor no seleccionado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("El carrito debe tener la cantidad correspondiente al stock general");
                 return;
             }
             try
             {
-
-
-                int stock = ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString()));
-
-                string sql = "SELECT * FROM PEDIDOS WHERE ESTADO = 'Pendiente'";
                 using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
-                {
-                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
-                    {
-
-                    }
-                }
-            }
-            catch (Exception ex) 
-            {
-                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
-            }
-            try
-            {
-                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
-                using (SQLiteTransaction transaccion = conexion.BeginTransaction()) 
+                using (SQLiteTransaction transaccion = conexion.BeginTransaction())
                 {
                     try
                     {
@@ -89,15 +76,60 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                         {
                             idCliente = clientes.RegistrarYObtenerId(txtbox_Nombre.Text, txtbox_Apellido.Text, txtbox_NumeroTClienteRegistrarPedidos.Text, txtbox_Direccion.Text, conexion, transaccion);
                         }
+
+                        string consultapedido = "INSERT INTO Pedidos (idCliente,CantidadTotal,Fecha, Estado) VALUES (@idCliente, @cantidadTotal,datetime ('now','localtime'), 'Pendiente'); SELECT last_insert_rowid();";
+                        long idpedido;
+                        using (SQLiteCommand cmdPedido = new SQLiteCommand(consultapedido, conexion, transaccion))
+                        {
+                            cmdPedido.Parameters.AddWithValue("@idCliente", idCliente);
+                            cmdPedido.Parameters.AddWithValue("@cantidadTotal", (int)numericUpDown_CantidadTotal.Value);
+                            cmdPedido.Parameters.AddWithValue("@totalGeneral", CalcularTotalGeneral());
+                            idpedido = (long)cmdPedido.ExecuteScalar();
+                        }
+
+                        foreach (DataGridViewRow row in dataGridView_Carrito.Rows)
+                        {
+                            if (row.IsNewRow) continue;
+                            int idSabor = Convert.ToInt32(row.Cells[0].Value);
+                            int cantidadSabor = Convert.ToInt32(row.Cells[2].Value);
+                            decimal precioUnitario = Convert.ToDecimal(row.Cells[3].Value);
+
+                            string consultadetalle = "INSERT INTO Detalle_Pedidos (idPedido,idSabor,Cantidad,PrecioUnitario) VALUES(@idPedido,@idSabor,@cantidad,@precioUnitario)";
+                            using (SQLiteCommand cmdDetalle = new SQLiteCommand(consultadetalle, conexion, transaccion))
+                            {
+                                cmdDetalle.Parameters.AddWithValue("@idPedido", idpedido);
+                                cmdDetalle.Parameters.AddWithValue("@idSabor", idSabor);
+                                cmdDetalle.Parameters.AddWithValue("@cantidad", cantidadSabor);
+                                cmdDetalle.Parameters.AddWithValue("@precioUnitario", precioUnitario);
+                                cmdDetalle.ExecuteNonQuery();
+                            }
+                            string consultaStock = "UPDATE Sabores SET Stock = Stock - @cantidad WHERE idSabor = @idSabor";
+                            using (SQLiteCommand cmdStock = new SQLiteCommand(consultaStock, conexion, transaccion))
+                            {
+                                cmdStock.Parameters.AddWithValue("@cantidad", cantidadSabor);
+                                cmdStock.Parameters.AddWithValue("@idSabor", idSabor);
+                                cmdStock.ExecuteNonQuery();
+                            }
+
+                        }
                         transaccion.Commit();
+
+                        dataGridView_Carrito.Rows.Clear();
+                        numericUpDown_CantidadTotal.Value = 0;
+
+                        numericUpDown_CantidadTotal.Enabled = true;
+                        button_1DocenaRapido.Enabled = true;
+                        button_MediaDocena.Enabled = true;
+                        lbl_EstadoActualCantidadEmpanada.Text = "Seleccione cantidad total";
+                        idClienteEncontrado = 0;
                     }
-                    catch 
+                    catch
                     {
                         transaccion.Rollback();
                         throw;
                     }
                 }
-                MessageBox.Show("Pedido registrado exitosamente");
+                MessageBox.Show("Pedido registrado exitosamente", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CodigoRepetitivoSolucion.LimpiarCampos(this);
                 CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_NumeroTClienteRegistrarPedidos, "Numero de telefono", false);
                 CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Nombre, "Nombre", false);
@@ -139,7 +171,6 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                     }
                 }
             }
-            GuardarCliente(txtbox_NumeroTClienteRegistrarPedidos.Text, txtbox_Nombre.Text, txtbox_Apellido.Text, txtbox_Direccion.Text);
 
         }
 
@@ -147,7 +178,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             using (SQLiteConnection sqlcon = ConexionBD.ObtenerConexion())
             {
-                string query = "SELECT idSabor, Nombre FROM Sabores WHERE Stock > 0 ORDER BY Nombre";
+                string query = "SELECT idSabor, Nombre,CostoUnitarioEmpanadas FROM Sabores WHERE Stock > 0 ORDER BY Nombre";
                 using (SQLiteCommand cmd = new SQLiteCommand(query, sqlcon))
                 {
                     using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(cmd))
@@ -160,23 +191,6 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                     }
                 }
             }
-        }
-
-        private void GuardarCliente(string numeroTelefono, string nombre, string apellido, string direccion)
-        {
-            using (SQLiteConnection sqlcon = ConexionBD.ObtenerConexion())
-            {
-                string query = "INSERT INTO Clientes (NumeroDeTelefono, Nombre, Apellido, Direccion) VALUES (@NumeroDeTelefono, @Nombre, @Apellido, @Direccion)";
-                using (SQLiteCommand cmd = new SQLiteCommand(query, sqlcon))
-                {
-                    cmd.Parameters.AddWithValue("@NumeroDeTelefono", numeroTelefono);
-                    cmd.Parameters.AddWithValue("@Nombre", nombre);
-                    cmd.Parameters.AddWithValue("@Apellido", apellido);
-                    cmd.Parameters.AddWithValue("@Direccion", direccion);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-
         }
 
         private int ObtenerStockGeneral(int idSabor)
@@ -248,17 +262,23 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("La cantidad debe ser mayor que cero.", "Cantidad inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            
+
             if (SumarCarrito() + cantidad > numericUpDown_CantidadTotal.Value)
             {
                 MessageBox.Show("La cantidad solicitada excede el límite total.", "Límite excedido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            dataGridView_Carrito.Rows.Add(comboBox_Sabores.SelectedValue, comboBox_Sabores.Text, cantidad);
+
+            DataRowView rowSelected = (DataRowView)comboBox_Sabores.SelectedItem;
+            decimal precioUnitario = Convert.ToDecimal(rowSelected["CostoUnitarioEmpanadas"]);
+            decimal subtotal = cantidad * precioUnitario;
+
+
+            dataGridView_Carrito.Rows.Add(comboBox_Sabores.SelectedValue, comboBox_Sabores.Text, cantidad, precioUnitario.ToString("N2"), subtotal.ToString("N2"));
             numericUpDown_CantidadTotal.Enabled = SumarCarrito() == 0;
             button_1DocenaRapido.Enabled = SumarCarrito() == 0;
             button_MediaDocena.Enabled = SumarCarrito() == 0;
-            lbl_EstadoActualCantidadEmpanada.Text =$"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
+            lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
 
         }
         private int SumarCarrito()
@@ -273,12 +293,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
             return total;
         }
-        private void dataGridView_Carrito_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            dataGridView_Carrito.Rows.Add("idSabor", "Nombre del sabor", "Cantidad");
-        }
         private int idClienteEncontrado = 0;
-
         private void txtbox_NumeroTClienteRegistrarPedidos_Leave(object sender, EventArgs e)
         {
             string telefono = txtbox_NumeroTClienteRegistrarPedidos.Text.Trim();
@@ -286,24 +301,33 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             {
                 return;
             }
-            if(string.IsNullOrEmpty(telefono) || telefono == "Numero de telefono")
+            if (string.IsNullOrEmpty(telefono) || telefono == "Numero de telefono")
             {
                 return;
-                    
+
             }
             try
             {
                 DataRow cliente = clientes.BuscarPorTelefono(telefono);
                 if (cliente != null)
                 {
-                    idClienteEncontrado = Convert.ToInt32(cliente["idCliente"]);
-                    txtbox_Nombre.Text = cliente["Nombre"].ToString();
-                    txtbox_Apellido.Text = cliente["Apellido"].ToString();
-                    txtbox_Direccion.Text = cliente["Direccion"].ToString();
+                    idClienteEncontrado = Convert.ToInt32(cliente[0]);
+                    txtbox_Nombre.ForeColor = Color.Black;
+                    txtbox_Nombre.Text = cliente[1].ToString();
+                    txtbox_Apellido.ForeColor = Color.Black;
+                    txtbox_Apellido.Text = cliente[2].ToString();
+                    txtbox_Direccion.ForeColor = Color.Black;
+                    txtbox_Direccion.Text = cliente[3].ToString();
+
 
                     txtbox_Nombre.ReadOnly = true;
                     txtbox_Apellido.ReadOnly = true;
                     txtbox_Direccion.ReadOnly = true;
+
+                    this.BeginInvoke((Action)(() =>
+                    {
+                        numericUpDown_CantidadTotal.Focus();
+                    }));
                 }
                 else
                 {
@@ -317,11 +341,134 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             {
                 MessageBox.Show($"Error interno en la base de datos: {ex.Message} ");
             }
+        }
+
+        private decimal CalcularTotalGeneral()
+        {
+            decimal totalPlata = 0;
+            foreach (DataGridViewRow row in dataGridView_Carrito.Rows)
+            {
+                if (row.IsNewRow) continue;
+
+                if (row.Cells[4].Value != null && decimal.TryParse(row.Cells[4].Value.ToString(), out decimal subtotal))
+                {
+                    totalPlata += subtotal;
+                }
+            }
+            return totalPlata;
+        }
+
+        private void button_BorrarFila_Click(object sender, EventArgs e)
+        {
+            if (dataGridView_Carrito.SelectedRows.Count > 0)
+            {
+                DataGridViewRow filaseleccionada = dataGridView_Carrito.SelectedRows[0];
+                if (!filaseleccionada.IsNewRow)
+                {
+                    dataGridView_Carrito.Rows.Remove(filaseleccionada);
+
+                    numericUpDown_CantidadTotal.Enabled = SumarCarrito() == 0;
+                    button_1DocenaRapido.Enabled = SumarCarrito() == 0;
+                    button_MediaDocena.Enabled = SumarCarrito() == 0;
+
+                    if (numericUpDown_CantidadTotal.Value > 0)
+                    {
+                        lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()}";
+                    }
+
+                    else
+                    {
+                        lbl_EstadoActualCantidadEmpanada.Text = "Seleccione cantidad total";
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Por favor, seleccione una fila del carrito para eliminar", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
+
+        private void button_ModificarPedido_Click(object sender, EventArgs e)
+        {
+            if (dataGridView_Pedidos.CurrentRow == null)
+            {
+                MessageBox.Show("Seleccione un pedido de la grilla.");
+                return;
+            }
+            int idPedido = Convert.ToInt32(dataGridView_Pedidos.CurrentRow.Cells["idPedido"].Value);
+
+            try
+            {
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                {
+                    string consulta = @"SELECT d.idSabor,s.Nombre,d.Cantidad,s.CostoUnitarioEmpanadas AS PrecioActual 
+                                      FROM Detalle_Pedidos d INNER JOIN Sabores s ON s.idSabor = d.idSabor WHERE d.idPedido = @idPedido ORDER BY s.Nombre;";
+                    using (SQLiteCommand cmd = new SQLiteCommand(consulta, conexion))
+                    {
+                        cmd.Parameters.AddWithValue("@idPedido", idPedido);
+
+                        using (SQLiteDataReader reader = cmd.ExecuteReader())
+                        {
+                            dataGridView_Carrito.Rows.Clear();
+                            cargandoPedidoParaEditar = true;
+
+                            numericUpDown_CantidadTotal.Value = Convert.ToDecimal(dataGridView_Pedidos.CurrentRow.Cells["Cantidad"].Value);
+
+                            while (reader.Read())
+                            {
+                                int idSabor = Convert.ToInt32(reader["idSabor"]);
+                                string nombre = reader["Nombre"].ToString();
+                                int cantidad = Convert.ToInt32(reader["Cantidad"]);
+                                decimal precio = Convert.ToDecimal(reader["PrecioActual"]);
+                                decimal subtotal = cantidad * precio;
+
+                                dataGridView_Carrito.Rows.Add(idSabor, nombre, cantidad, precio.ToString("N2"), subtotal.ToString("N2"));
+
+                            }
+                        }
+                    }
+                }
+                idPedidoEnEdicion = idPedido;
+                cargandoPedidoParaEditar = false;
+
+                bool carritoVacio = SumarCarrito() == 0;
+                numericUpDown_CantidadTotal.Enabled = carritoVacio;
+                button_1DocenaRapido.Enabled = carritoVacio;
+                button_MediaDocena.Enabled = carritoVacio;
+                lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
+
+                MessageBox.Show("Pedido cargado. Se puede modificar sus sabores o la cantidad total");
             }
 
-       
+            catch(Exception ex)
+            {
+                cargandoPedidoParaEditar = false;
+                MessageBox.Show($"No se pudo cargar el pedido: {ex.Message}");
+            }
+
+        }
+    
+
+
+        private void CargarPedidosEnGrilla() 
+        {
+            string consulta = @"SELECT p.idPedido, 
+                            c.Nombre || ' ' || c.Apellido AS Cliente, 
+                            p.CantidadTotal AS Cantidad, 
+                            GROUP_CONCAT(s.Nombre || '(' || dp.Cantidad || ')', ',') AS DetalleSabores, 
+                            p.Fecha, 
+                            p.Estado 
+                     FROM Pedidos p 
+                     INNER JOIN Clientes c ON p.idCliente = c.idCliente 
+                     LEFT JOIN Detalle_Pedidos dp ON p.idPedido = dp.idPedido 
+                     LEFT JOIN Sabores s ON dp.idSabor = s.idSabor 
+                     GROUP BY p.idPedido, c.Nombre, c.Apellido, c.NumeroDeTelefono, p.CantidadTotal, p.Fecha, p.Estado 
+                     ORDER BY p.Fecha DESC";
+            CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView_Pedidos, consulta);
+            dataGridView_Pedidos.Columns["idPedido"].Visible = false;
+
         }
     }
+}
 
 
-//CREO QUE LA ACTIVIDAD ES DECIR CÓMO LE DARÍAMOS INTERNET A UNA ZONA DE 25 CUADRAS Y DARLE CONECTIVIDAD A CADA CASA. Elegir una o varias tecnologías para hacer la conexio

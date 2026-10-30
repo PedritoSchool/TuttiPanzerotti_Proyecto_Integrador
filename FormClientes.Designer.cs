@@ -32,7 +32,7 @@
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.txtbox_NumeroTClienteRegistrarPedidos = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtbox_Nombre = new System.Windows.Forms.TextBox();
+            this.txtbox_No_Usar = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.txtbox_Apellido = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -108,12 +108,12 @@
             this.label1.Size = new System.Drawing.Size(157, 20);
             this.label1.TabIndex = 3;
             // 
-            // txtbox_Nombre
+            // txtbox_No_Usar
             // 
-            this.txtbox_Nombre.Location = new System.Drawing.Point(380, 34);
-            this.txtbox_Nombre.Name = "txtbox_Nombre";
-            this.txtbox_Nombre.Size = new System.Drawing.Size(133, 26);
-            this.txtbox_Nombre.TabIndex = 4;
+            this.txtbox_No_Usar.Location = new System.Drawing.Point(380, 34);
+            this.txtbox_No_Usar.Name = "txtbox_No_Usar";
+            this.txtbox_No_Usar.Size = new System.Drawing.Size(133, 26);
+            this.txtbox_No_Usar.TabIndex = 4;
             // 
             // label5
             // 
@@ -299,6 +299,7 @@
             this.dataGridView1.RowTemplate.Height = 28;
             this.dataGridView1.Size = new System.Drawing.Size(586, 469);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // groupBox1
             // 
@@ -365,6 +366,7 @@
             this.button_ModificarCliente.TabIndex = 33;
             this.button_ModificarCliente.Text = "Modificar";
             this.button_ModificarCliente.UseVisualStyleBackColor = false;
+            this.button_ModificarCliente.Click += new System.EventHandler(this.button_ModificarCliente_Click);
             // 
             // button_RegistrarCliente
             // 
@@ -375,6 +377,7 @@
             this.button_RegistrarCliente.TabIndex = 34;
             this.button_RegistrarCliente.Text = "Registrar";
             this.button_RegistrarCliente.UseVisualStyleBackColor = false;
+            this.button_RegistrarCliente.Click += new System.EventHandler(this.button_RegistrarCliente_Click);
             // 
             // button_CancelarCliente
             // 
@@ -535,7 +538,7 @@
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.TextBox txtbox_NumeroTClienteRegistrarPedidos;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtbox_Nombre;
+        private System.Windows.Forms.TextBox txtbox_No_Usar;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtbox_Apellido;
         private System.Windows.Forms.Label label6;
