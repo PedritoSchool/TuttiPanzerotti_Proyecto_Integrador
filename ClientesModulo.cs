@@ -27,12 +27,11 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
-        public bool RegistrarCliente(string nombre, string apellido,string telefono, string direccion)
+        public bool RegistrarCliente(string nombre, string apellido, string telefono, string direccion)
         {
             string sql = "INSERT INTO Clientes (Nombre,Apellido,NumeroDeTelefono,Direccion,Estado) VALUES (@Nombre,@Apellido,@Telefono,@Direccion,'Activo')";
             using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
-                MessageBox.Show("Dato?");
                 using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                 {
                     comando.Parameters.AddWithValue("@Nombre", nombre);
@@ -62,8 +61,8 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
-    
-     public int RegistrarYObtenerId(string nombre, string apellido, string telefono, string direccion, SQLiteConnection conexion, SQLiteTransaction transaccion)
+
+        public int RegistrarYObtenerId(string nombre, string apellido, string telefono, string direccion, SQLiteConnection conexion, SQLiteTransaction transaccion)
         {
             string sql = "INSERT INTO Clientes (Nombre,Apellido,NumeroDeTelefono,Direccion,Estado)" +
                  "VALUES (@Nombre,@Apellido,@Telefono,@Direccion,'Activo');" +
@@ -78,22 +77,56 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
 
         }
-        public bool ModificarCliente(string nombre, string apellido, string telefono, string direccion,int idcliente)
+        public bool ModificarCliente(string nombre, string apellido, string telefono, string direccion, int idcliente)
         {
-            string sql = "UPDATE Clientes SET Nombre = @Nombre,Apellido = @Apellido, NumeroDeTelefono = @Telefono,Direccion = @Direccion WHERE idCliente = @idCliente";
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+
+            try
             {
-                MessageBox.Show("Dato?");
-                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                string sql = "UPDATE Clientes SET Nombre = @Nombre,Apellido = @Apellido, NumeroDeTelefono = @Telefono,Direccion = @Direccion WHERE idCliente = @idCliente";
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
                 {
-                    comando.Parameters.AddWithValue("@Nombre", nombre);
-                    comando.Parameters.AddWithValue("@Telefono", telefono);
-                    comando.Parameters.AddWithValue("@Direccion", direccion);
-                    comando.Parameters.AddWithValue("@Apellido", apellido);
-                    comando.Parameters.AddWithValue("@idCliente", idcliente);  
-                    return comando.ExecuteNonQuery() > 0;
+                    using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                    {
+                        comando.Parameters.AddWithValue("@Nombre", nombre);
+                        comando.Parameters.AddWithValue("@Telefono", telefono);
+                        comando.Parameters.AddWithValue("@Direccion", direccion);
+                        comando.Parameters.AddWithValue("@Apellido", apellido);
+                        comando.Parameters.AddWithValue("@idCliente", idcliente);
+                        return comando.ExecuteNonQuery() > 0;
+                    }
                 }
+            }
+
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error intwrno en la base de datos: {ex}");
+                return false;
+            }
+        }
+
+        public int EliminarCliente( int idCliente)
+        {
+            try
+            {
+                string sql = "UPDATE Clientes SET Estado = 'Inactivo' WHERE idCliente = @idCliente";
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
+                { 
+                    {
+                        comando.Parameters.AddWithValue("@idCliente", idCliente);
+                        return comando.ExecuteNonQuery();
+                       
+                    }
+                }
+            }
+
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error interno en la base de datos:Error {ex.Message}");
+                return 0;
             }
         }
     }
-    }
+}
+    
+    

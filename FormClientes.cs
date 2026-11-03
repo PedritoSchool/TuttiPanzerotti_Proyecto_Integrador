@@ -18,6 +18,11 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_FiltrarNumeroT_Clientes, "Buscar por Numero telefonico ", false);
 
         }
+        private void FormClientes_Load(object sender, EventArgs e)
+        {
+            CargarClientesEnGrilla();   
+
+        }
         ClientesModulo moduloc = new ClientesModulo();
         private void tableLayoutPanel4_Paint(object sender, PaintEventArgs e)
         {
@@ -55,13 +60,18 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-           
+            if (e.RowIndex < 0) 
+            {
+                return;
+            }
+
             DataGridViewRow filaSeleccionada = dataGridView1.Rows[e.RowIndex];
             idCliente = Convert.ToInt32(filaSeleccionada.Cells["idCliente"].Value);
             txtbox_NombreC.Text = filaSeleccionada.Cells["Nombre"].Value.ToString();
-            //txtbox_ApellidoC.Text = Convert.ToDecimal(filaSeleccionada.Cells["Apellido"].Value.ToString()
-            //txtbox_DireccionC.Text = Convert.ToDecimal(filaSeleccionada.Cells["Direccion"].Value.ToString();
-            //txtbox_NumTelC.Text = Convert.ToDecimal(filaSeleccionada.Cells["Telefono"].Value.ToString();
+            txtbox_ApellidoC.Text = filaSeleccionada.Cells["Apellido"].Value?.ToString();
+            txtbox_DireccionC.Text = filaSeleccionada.Cells["Direccion"].Value?.ToString();
+            txtbox_NumTelC.Text = filaSeleccionada.Cells["NumeroDeTelefono"].Value?.ToString();
+            
             
         }
 
@@ -72,6 +82,70 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Seleccione un cliente de la grilla.");
                 return;
             }
+         
+            bool modificado = moduloc.ModificarCliente(txtbox_NombreC.Text, txtbox_ApellidoC.Text, txtbox_DireccionC.Text, txtbox_NumTelC.Text, idCliente);
+            if (modificado) 
+            {
+                MessageBox.Show("Cliente modificado correctamente");
+                CargarClientesEnGrilla();
+            }
+           
+        }
+        private void CargarClientesEnGrilla(string telefono = "")
+        {
+            try
+            {
+                string consulta = @"
+                SELECT idCliente, Nombre, Apellido, Direccion, NumeroDeTelefono
+                FROM Clientes
+                WHERE Estado <> 'Inactivo'
+                AND (@telefono = '' OR NumeroDeTelefono LIKE '%' || @telefono || '%')
+                ORDER BY Apellido, Nombre";
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, consulta,new System.Data.SQLite.SQLiteParameter("@telefono",telefono));
+                dataGridView1.Columns["idCliente"].Visible = false;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar los clientes: {ex.Message}");
+            }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+         
+        }
+
+        private void button_CancelarCliente_Click(object sender, EventArgs e)
+        {
+            CodigoRepetitivoSolucion.LimpiarCampos(this);
+        }
+
+        private void txtbox_FiltrarNumeroT_Clientes_TextChanged(object  sender, EventArgs e)
+        {
+            CargarClientesEnGrilla(txtbox_FiltrarNumeroT_Clientes.Text);
+        }
+
+        private void button_EliminarCliente_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show($"ID seleccionado: {idCliente}");
+
+            if (idCliente <= 0)
+            {
+                MessageBox.Show("No hay un ID válido. Hacé clic en una fila y volvé a intentar.");
+                return;
+            }
+
+            int filas = moduloc.EliminarCliente(idCliente);
+            MessageBox.Show($"Filas modificadas en la base: {filas}");
+
+            if (filas > 0)
+            {
+                CargarClientesEnGrilla(txtbox_FiltrarNumeroT_Clientes.Text);
+                MessageBox.Show("Se marcó como Inactivo y se recargó la grilla.");
+                idCliente = 0;
+            }
+
         }
     }
 }

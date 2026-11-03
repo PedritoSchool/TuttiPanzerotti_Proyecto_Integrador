@@ -448,6 +448,7 @@
             this.button_BuscarGestionP.TabIndex = 5;
             this.button_BuscarGestionP.Text = "Buscar";
             this.button_BuscarGestionP.UseVisualStyleBackColor = false;
+            this.button_BuscarGestionP.Click += new System.EventHandler(this.button_BuscarGestionP_Click);
             // 
             // txtbox_FiltrarTelefonoPedidos
             // 
@@ -519,6 +520,7 @@
             this.button_CancelarPedido.TabIndex = 2;
             this.button_CancelarPedido.Text = "Cancelar pedido ";
             this.button_CancelarPedido.UseVisualStyleBackColor = false;
+            this.button_CancelarPedido.Click += new System.EventHandler(this.button_CancelarPedido_Click);
             // 
             // FormPedidos
             // 

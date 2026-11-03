@@ -291,15 +291,19 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToDeleteRows = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(3, 143);
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
             this.dataGridView1.Size = new System.Drawing.Size(586, 469);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // groupBox1
             // 
@@ -320,6 +324,7 @@
             this.txtbox_FiltrarNumeroT_Clientes.Size = new System.Drawing.Size(306, 26);
             this.txtbox_FiltrarNumeroT_Clientes.TabIndex = 1;
             this.txtbox_FiltrarNumeroT_Clientes.Tag = "NoLimpiar";
+            this.txtbox_FiltrarNumeroT_Clientes.TextChanged += new System.EventHandler(this.txtbox_FiltrarNumeroT_Clientes_TextChanged);
             // 
             // tableLayoutPanel2
             // 
@@ -388,6 +393,7 @@
             this.button_CancelarCliente.TabIndex = 36;
             this.button_CancelarCliente.Text = "Cancelar";
             this.button_CancelarCliente.UseVisualStyleBackColor = false;
+            this.button_CancelarCliente.Click += new System.EventHandler(this.button_CancelarCliente_Click);
             // 
             // button_EliminarCliente
             // 
@@ -398,6 +404,7 @@
             this.button_EliminarCliente.TabIndex = 35;
             this.button_EliminarCliente.Text = "Eliminar";
             this.button_EliminarCliente.UseVisualStyleBackColor = false;
+            this.button_EliminarCliente.Click += new System.EventHandler(this.button_EliminarCliente_Click);
             // 
             // groupBox2
             // 
@@ -515,7 +522,8 @@
             this.ClientSize = new System.Drawing.Size(1050, 615);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "FormClientes";
-            this.Text = "bl";
+            this.Text = "<";
+            this.Load += new System.EventHandler(this.FormClientes_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.groupBox4.ResumeLayout(false);
