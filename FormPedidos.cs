@@ -762,6 +762,27 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show($"Error al buscar pedidos: {ex.Message}");
             }
         }
+
+        private void button_Limpiar_Click(object sender, EventArgs e)
+        {
+            idPedidoEnEdicion = 0;
+            idClienteEncontrado = 0;
+            txtbox_Nombre.ReadOnly = false;
+            txtbox_Apellido.ReadOnly = false;
+            txtbox_Direccion.ReadOnly = false;
+            numericUpDown_CantidadTotal.Value = 0;
+            lbl_EstadoActualCantidadEmpanada.Text = "Seleccione cantidad total";
+            CodigoRepetitivoSolucion.LimpiarCampos(this);
+            dataGridView_Carrito.Rows.Clear();
+            numericUpDown_CantidadTotal.Enabled = true;
+            button_1DocenaRapido.Enabled = true;
+            button_MediaDocena.Enabled = true;
+            CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_NumeroTClienteRegistrarPedidos, "Numero de telefono", false);
+            CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Nombre, "Nombre", false);
+            CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Direccion, "Dirección", false);
+            CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_Apellido, "Apellido", false);
+            CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_FiltrarTelefonoPedidos, "Buscar por Teléfono...", false);
+        }
     }
 }
     

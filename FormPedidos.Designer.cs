@@ -70,6 +70,7 @@
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.button_ModificarPedido = new System.Windows.Forms.Button();
             this.button_CancelarPedido = new System.Windows.Forms.Button();
+            this.button_Limpiar = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -92,7 +93,7 @@
             // button_GuardarPedido
             // 
             this.button_GuardarPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
-            this.button_GuardarPedido.Location = new System.Drawing.Point(389, 477);
+            this.button_GuardarPedido.Location = new System.Drawing.Point(477, 477);
             this.button_GuardarPedido.Name = "button_GuardarPedido";
             this.button_GuardarPedido.Size = new System.Drawing.Size(268, 48);
             this.button_GuardarPedido.TabIndex = 6;
@@ -148,6 +149,7 @@
             // 
             // groupBox4
             // 
+            this.groupBox4.Controls.Add(this.button_Limpiar);
             this.groupBox4.Controls.Add(this.groupBox2);
             this.groupBox4.Controls.Add(this.button_GuardarPedido);
             this.groupBox4.Controls.Add(this.groupBox5);
@@ -522,6 +524,17 @@
             this.button_CancelarPedido.UseVisualStyleBackColor = false;
             this.button_CancelarPedido.Click += new System.EventHandler(this.button_CancelarPedido_Click);
             // 
+            // button_Limpiar
+            // 
+            this.button_Limpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.button_Limpiar.Location = new System.Drawing.Point(192, 477);
+            this.button_Limpiar.Name = "button_Limpiar";
+            this.button_Limpiar.Size = new System.Drawing.Size(268, 48);
+            this.button_Limpiar.TabIndex = 7;
+            this.button_Limpiar.Text = "Limpiar";
+            this.button_Limpiar.UseVisualStyleBackColor = true;
+            this.button_Limpiar.Click += new System.EventHandler(this.button_Limpiar_Click);
+            // 
             // FormPedidos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -601,5 +614,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Cantidad;
         private System.Windows.Forms.DataGridViewTextBoxColumn PrecioUnit;
         private System.Windows.Forms.DataGridViewTextBoxColumn Subtotal;
+        private System.Windows.Forms.Button button_Limpiar;
     }
 }

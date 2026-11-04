@@ -17,6 +17,21 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             InitializeComponent();
         }
 
-
+        private void FormVentas_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                string consulta = @"
+                SELECT idVenta,idPedidos,Cantidad_(Stock),Metodo_De_Pago,Pago_Combinado
+                FROM Venta
+                WHERE Estado <> 'Inactivo'";
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, consulta);
+                dataGridView1.Columns["idVenta"].Visible = false;
+            }
+            catch(Exception ex) 
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
+            }
+        }
     }
 }

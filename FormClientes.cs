@@ -20,7 +20,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         }
         private void FormClientes_Load(object sender, EventArgs e)
         {
-            CargarClientesEnGrilla();   
+            CargarClientesEnGrilla();
 
         }
         ClientesModulo moduloc = new ClientesModulo();
@@ -51,7 +51,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 string numeroTelefono = txtbox_NumTelC.Text;
                 moduloc.RegistrarCliente(nombre, apellido, numeroTelefono, direccion);
             }
-           
+
             catch (Exception ex)
             {
                 MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
@@ -60,7 +60,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) 
+            if (e.RowIndex < 0)
             {
                 return;
             }
@@ -71,8 +71,8 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             txtbox_ApellidoC.Text = filaSeleccionada.Cells["Apellido"].Value?.ToString();
             txtbox_DireccionC.Text = filaSeleccionada.Cells["Direccion"].Value?.ToString();
             txtbox_NumTelC.Text = filaSeleccionada.Cells["NumeroDeTelefono"].Value?.ToString();
-            
-            
+
+
         }
 
         private void button_ModificarCliente_Click(object sender, EventArgs e)
@@ -82,14 +82,14 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 MessageBox.Show("Seleccione un cliente de la grilla.");
                 return;
             }
-         
+
             bool modificado = moduloc.ModificarCliente(txtbox_NombreC.Text, txtbox_ApellidoC.Text, txtbox_DireccionC.Text, txtbox_NumTelC.Text, idCliente);
-            if (modificado) 
+            if (modificado)
             {
                 MessageBox.Show("Cliente modificado correctamente");
                 CargarClientesEnGrilla();
             }
-           
+
         }
         private void CargarClientesEnGrilla(string telefono = "")
         {
@@ -101,7 +101,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 WHERE Estado <> 'Inactivo'
                 AND (@telefono = '' OR NumeroDeTelefono LIKE '%' || @telefono || '%')
                 ORDER BY Apellido, Nombre";
-                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, consulta,new System.Data.SQLite.SQLiteParameter("@telefono",telefono));
+                CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, consulta, new System.Data.SQLite.SQLiteParameter("@telefono", telefono));
                 dataGridView1.Columns["idCliente"].Visible = false;
 
             }
@@ -113,7 +113,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-         
+
         }
 
         private void button_CancelarCliente_Click(object sender, EventArgs e)
@@ -121,31 +121,28 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             CodigoRepetitivoSolucion.LimpiarCampos(this);
         }
 
-        private void txtbox_FiltrarNumeroT_Clientes_TextChanged(object  sender, EventArgs e)
+        private void txtbox_FiltrarNumeroT_Clientes_TextChanged(object sender, EventArgs e)
         {
             CargarClientesEnGrilla(txtbox_FiltrarNumeroT_Clientes.Text);
         }
 
         private void button_EliminarCliente_Click(object sender, EventArgs e)
         {
-            MessageBox.Show($"ID seleccionado: {idCliente}");
-
             if (idCliente <= 0)
             {
-                MessageBox.Show("No hay un ID válido. Hacé clic en una fila y volvé a intentar.");
+                MessageBox.Show("Por favor, seleccione un cliente");
                 return;
             }
 
             int filas = moduloc.EliminarCliente(idCliente);
-            MessageBox.Show($"Filas modificadas en la base: {filas}");
 
             if (filas > 0)
             {
                 CargarClientesEnGrilla(txtbox_FiltrarNumeroT_Clientes.Text);
-                MessageBox.Show("Se marcó como Inactivo y se recargó la grilla.");
+                MessageBox.Show("Se ha eliminado el cliente.","Cliente eliminado correctamente");
                 idCliente = 0;
             }
-
+            CargarClientesEnGrilla();
         }
     }
 }

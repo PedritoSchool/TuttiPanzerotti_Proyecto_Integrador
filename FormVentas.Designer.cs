@@ -33,6 +33,21 @@
             this.button3 = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.groupBox6 = new System.Windows.Forms.GroupBox();
+            this.txtbox_PCIngresarMEfectivo_Modificar = new System.Windows.Forms.TextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.txtbox_PCIngresarMTtransferenciaModificar = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.radioButton_No_Metodo_Pago_Modificar = new System.Windows.Forms.RadioButton();
+            this.radioButton_Si_Metodo_Pago_Modificar = new System.Windows.Forms.RadioButton();
+            this.comboBox_MetodoPagoModificar = new System.Windows.Forms.ComboBox();
+            this.button2 = new System.Windows.Forms.Button();
+            this.label14 = new System.Windows.Forms.Label();
+            this.button5 = new System.Windows.Forms.Button();
+            this.txtbox_TotalCalculadoModificar = new System.Windows.Forms.TextBox();
+            this.label15 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
@@ -58,24 +73,10 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.groupBox6 = new System.Windows.Forms.GroupBox();
-            this.txtbox_PCIngresarMEfectivo_Modificar = new System.Windows.Forms.TextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.txtbox_PCIngresarMTtransferenciaModificar = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.radioButton_No_Metodo_Pago_Modificar = new System.Windows.Forms.RadioButton();
-            this.radioButton_Si_Metodo_Pago_Modificar = new System.Windows.Forms.RadioButton();
-            this.comboBox_MetodoPagoModificar = new System.Windows.Forms.ComboBox();
-            this.button2 = new System.Windows.Forms.Button();
-            this.label14 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
-            this.txtbox_TotalCalculadoModificar = new System.Windows.Forms.TextBox();
-            this.label15 = new System.Windows.Forms.Label();
             this.tabPage2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.groupBox4.SuspendLayout();
+            this.groupBox6.SuspendLayout();
             this.panel3.SuspendLayout();
             this.groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
@@ -87,7 +88,6 @@
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.tabControl1.SuspendLayout();
-            this.groupBox6.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabPage2
@@ -151,6 +151,146 @@
             this.groupBox4.TabIndex = 7;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Correción de Venta";
+            // 
+            // groupBox6
+            // 
+            this.groupBox6.Controls.Add(this.txtbox_PCIngresarMEfectivo_Modificar);
+            this.groupBox6.Controls.Add(this.label10);
+            this.groupBox6.Controls.Add(this.label11);
+            this.groupBox6.Controls.Add(this.txtbox_PCIngresarMTtransferenciaModificar);
+            this.groupBox6.Controls.Add(this.label12);
+            this.groupBox6.Location = new System.Drawing.Point(404, 22);
+            this.groupBox6.Name = "groupBox6";
+            this.groupBox6.Size = new System.Drawing.Size(390, 207);
+            this.groupBox6.TabIndex = 24;
+            this.groupBox6.TabStop = false;
+            this.groupBox6.Text = "Pago combinado";
+            // 
+            // txtbox_PCIngresarMEfectivo_Modificar
+            // 
+            this.txtbox_PCIngresarMEfectivo_Modificar.Location = new System.Drawing.Point(236, 93);
+            this.txtbox_PCIngresarMEfectivo_Modificar.Name = "txtbox_PCIngresarMEfectivo_Modificar";
+            this.txtbox_PCIngresarMEfectivo_Modificar.Size = new System.Drawing.Size(148, 26);
+            this.txtbox_PCIngresarMEfectivo_Modificar.TabIndex = 11;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(34, 99);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(196, 20);
+            this.label10.TabIndex = 10;
+            this.label10.Text = "Ingresar monto (Efectivo): ";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(6, 29);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(236, 20);
+            this.label11.TabIndex = 8;
+            this.label11.Text = "Ingresar monto (Transferencia): ";
+            // 
+            // txtbox_PCIngresarMTtransferenciaModificar
+            // 
+            this.txtbox_PCIngresarMTtransferenciaModificar.Location = new System.Drawing.Point(236, 29);
+            this.txtbox_PCIngresarMTtransferenciaModificar.Name = "txtbox_PCIngresarMTtransferenciaModificar";
+            this.txtbox_PCIngresarMTtransferenciaModificar.Size = new System.Drawing.Size(148, 26);
+            this.txtbox_PCIngresarMTtransferenciaModificar.TabIndex = 9;
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(17, 131);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(71, 20);
+            this.label12.TabIndex = 7;
+            this.label12.Text = "Faltan $ ";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(6, 120);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(327, 20);
+            this.label13.TabIndex = 23;
+            this.label13.Text = "¿El pago es en diferentes metodos de pago?";
+            // 
+            // radioButton_No_Metodo_Pago_Modificar
+            // 
+            this.radioButton_No_Metodo_Pago_Modificar.AutoSize = true;
+            this.radioButton_No_Metodo_Pago_Modificar.Location = new System.Drawing.Point(101, 160);
+            this.radioButton_No_Metodo_Pago_Modificar.Name = "radioButton_No_Metodo_Pago_Modificar";
+            this.radioButton_No_Metodo_Pago_Modificar.Size = new System.Drawing.Size(54, 24);
+            this.radioButton_No_Metodo_Pago_Modificar.TabIndex = 22;
+            this.radioButton_No_Metodo_Pago_Modificar.TabStop = true;
+            this.radioButton_No_Metodo_Pago_Modificar.Text = "No";
+            this.radioButton_No_Metodo_Pago_Modificar.UseVisualStyleBackColor = true;
+            // 
+            // radioButton_Si_Metodo_Pago_Modificar
+            // 
+            this.radioButton_Si_Metodo_Pago_Modificar.AutoSize = true;
+            this.radioButton_Si_Metodo_Pago_Modificar.Location = new System.Drawing.Point(17, 159);
+            this.radioButton_Si_Metodo_Pago_Modificar.Name = "radioButton_Si_Metodo_Pago_Modificar";
+            this.radioButton_Si_Metodo_Pago_Modificar.Size = new System.Drawing.Size(48, 24);
+            this.radioButton_Si_Metodo_Pago_Modificar.TabIndex = 21;
+            this.radioButton_Si_Metodo_Pago_Modificar.TabStop = true;
+            this.radioButton_Si_Metodo_Pago_Modificar.Text = "Si";
+            this.radioButton_Si_Metodo_Pago_Modificar.UseVisualStyleBackColor = true;
+            // 
+            // comboBox_MetodoPagoModificar
+            // 
+            this.comboBox_MetodoPagoModificar.FormattingEnabled = true;
+            this.comboBox_MetodoPagoModificar.Location = new System.Drawing.Point(17, 89);
+            this.comboBox_MetodoPagoModificar.Name = "comboBox_MetodoPagoModificar";
+            this.comboBox_MetodoPagoModificar.Size = new System.Drawing.Size(121, 28);
+            this.comboBox_MetodoPagoModificar.TabIndex = 20;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
+            this.button2.Location = new System.Drawing.Point(3, 206);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(134, 35);
+            this.button2.TabIndex = 19;
+            this.button2.Text = "Cancelar";
+            this.button2.UseVisualStyleBackColor = false;
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(12, 66);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(130, 20);
+            this.label14.TabIndex = 18;
+            this.label14.Text = "Método de Pago:";
+            // 
+            // button5
+            // 
+            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
+            this.button5.Location = new System.Drawing.Point(143, 205);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(134, 35);
+            this.button5.TabIndex = 17;
+            this.button5.Text = "Modificar venta";
+            this.button5.UseVisualStyleBackColor = false;
+            // 
+            // txtbox_TotalCalculadoModificar
+            // 
+            this.txtbox_TotalCalculadoModificar.Enabled = false;
+            this.txtbox_TotalCalculadoModificar.Location = new System.Drawing.Point(129, 22);
+            this.txtbox_TotalCalculadoModificar.Name = "txtbox_TotalCalculadoModificar";
+            this.txtbox_TotalCalculadoModificar.Size = new System.Drawing.Size(112, 26);
+            this.txtbox_TotalCalculadoModificar.TabIndex = 16;
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(6, 22);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(123, 20);
+            this.label15.TabIndex = 15;
+            this.label15.Text = "Total calculado: ";
             // 
             // panel3
             // 
@@ -404,146 +544,6 @@
             this.tabControl1.Size = new System.Drawing.Size(1220, 797);
             this.tabControl1.TabIndex = 2;
             // 
-            // groupBox6
-            // 
-            this.groupBox6.Controls.Add(this.txtbox_PCIngresarMEfectivo_Modificar);
-            this.groupBox6.Controls.Add(this.label10);
-            this.groupBox6.Controls.Add(this.label11);
-            this.groupBox6.Controls.Add(this.txtbox_PCIngresarMTtransferenciaModificar);
-            this.groupBox6.Controls.Add(this.label12);
-            this.groupBox6.Location = new System.Drawing.Point(404, 22);
-            this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(390, 207);
-            this.groupBox6.TabIndex = 24;
-            this.groupBox6.TabStop = false;
-            this.groupBox6.Text = "Pago combinado";
-            // 
-            // txtbox_PCIngresarMEfectivo_Modificar
-            // 
-            this.txtbox_PCIngresarMEfectivo_Modificar.Location = new System.Drawing.Point(236, 93);
-            this.txtbox_PCIngresarMEfectivo_Modificar.Name = "txtbox_PCIngresarMEfectivo_Modificar";
-            this.txtbox_PCIngresarMEfectivo_Modificar.Size = new System.Drawing.Size(148, 26);
-            this.txtbox_PCIngresarMEfectivo_Modificar.TabIndex = 11;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(34, 99);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(196, 20);
-            this.label10.TabIndex = 10;
-            this.label10.Text = "Ingresar monto (Efectivo): ";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(6, 29);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(236, 20);
-            this.label11.TabIndex = 8;
-            this.label11.Text = "Ingresar monto (Transferencia): ";
-            // 
-            // txtbox_PCIngresarMTtransferenciaModificar
-            // 
-            this.txtbox_PCIngresarMTtransferenciaModificar.Location = new System.Drawing.Point(236, 29);
-            this.txtbox_PCIngresarMTtransferenciaModificar.Name = "txtbox_PCIngresarMTtransferenciaModificar";
-            this.txtbox_PCIngresarMTtransferenciaModificar.Size = new System.Drawing.Size(148, 26);
-            this.txtbox_PCIngresarMTtransferenciaModificar.TabIndex = 9;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(17, 131);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(71, 20);
-            this.label12.TabIndex = 7;
-            this.label12.Text = "Faltan $ ";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(6, 120);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(327, 20);
-            this.label13.TabIndex = 23;
-            this.label13.Text = "¿El pago es en diferentes metodos de pago?";
-            // 
-            // radioButton_No_Metodo_Pago_Modificar
-            // 
-            this.radioButton_No_Metodo_Pago_Modificar.AutoSize = true;
-            this.radioButton_No_Metodo_Pago_Modificar.Location = new System.Drawing.Point(101, 160);
-            this.radioButton_No_Metodo_Pago_Modificar.Name = "radioButton_No_Metodo_Pago_Modificar";
-            this.radioButton_No_Metodo_Pago_Modificar.Size = new System.Drawing.Size(54, 24);
-            this.radioButton_No_Metodo_Pago_Modificar.TabIndex = 22;
-            this.radioButton_No_Metodo_Pago_Modificar.TabStop = true;
-            this.radioButton_No_Metodo_Pago_Modificar.Text = "No";
-            this.radioButton_No_Metodo_Pago_Modificar.UseVisualStyleBackColor = true;
-            // 
-            // radioButton_Si_Metodo_Pago_Modificar
-            // 
-            this.radioButton_Si_Metodo_Pago_Modificar.AutoSize = true;
-            this.radioButton_Si_Metodo_Pago_Modificar.Location = new System.Drawing.Point(17, 159);
-            this.radioButton_Si_Metodo_Pago_Modificar.Name = "radioButton_Si_Metodo_Pago_Modificar";
-            this.radioButton_Si_Metodo_Pago_Modificar.Size = new System.Drawing.Size(48, 24);
-            this.radioButton_Si_Metodo_Pago_Modificar.TabIndex = 21;
-            this.radioButton_Si_Metodo_Pago_Modificar.TabStop = true;
-            this.radioButton_Si_Metodo_Pago_Modificar.Text = "Si";
-            this.radioButton_Si_Metodo_Pago_Modificar.UseVisualStyleBackColor = true;
-            // 
-            // comboBox_MetodoPagoModificar
-            // 
-            this.comboBox_MetodoPagoModificar.FormattingEnabled = true;
-            this.comboBox_MetodoPagoModificar.Location = new System.Drawing.Point(17, 89);
-            this.comboBox_MetodoPagoModificar.Name = "comboBox_MetodoPagoModificar";
-            this.comboBox_MetodoPagoModificar.Size = new System.Drawing.Size(121, 28);
-            this.comboBox_MetodoPagoModificar.TabIndex = 20;
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button2.Location = new System.Drawing.Point(3, 206);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(134, 35);
-            this.button2.TabIndex = 19;
-            this.button2.Text = "Cancelar";
-            this.button2.UseVisualStyleBackColor = false;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(12, 66);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(130, 20);
-            this.label14.TabIndex = 18;
-            this.label14.Text = "Método de Pago:";
-            // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(191)))), ((int)(((byte)(18)))));
-            this.button5.Location = new System.Drawing.Point(143, 205);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(134, 35);
-            this.button5.TabIndex = 17;
-            this.button5.Text = "Modificar venta";
-            this.button5.UseVisualStyleBackColor = false;
-            // 
-            // txtbox_TotalCalculadoModificar
-            // 
-            this.txtbox_TotalCalculadoModificar.Enabled = false;
-            this.txtbox_TotalCalculadoModificar.Location = new System.Drawing.Point(129, 22);
-            this.txtbox_TotalCalculadoModificar.Name = "txtbox_TotalCalculadoModificar";
-            this.txtbox_TotalCalculadoModificar.Size = new System.Drawing.Size(112, 26);
-            this.txtbox_TotalCalculadoModificar.TabIndex = 16;
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(6, 22);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(123, 20);
-            this.label15.TabIndex = 15;
-            this.label15.Text = "Total calculado: ";
-            // 
             // FormVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -553,11 +553,14 @@
             this.Controls.Add(this.tabControl1);
             this.Name = "FormVentas";
             this.Text = "FormVentas";
+            this.Load += new System.EventHandler(this.FormVentas_Load);
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
+            this.groupBox6.ResumeLayout(false);
+            this.groupBox6.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
@@ -571,8 +574,6 @@
             this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.tabControl1.ResumeLayout(false);
-            this.groupBox6.ResumeLayout(false);
-            this.groupBox6.PerformLayout();
             this.ResumeLayout(false);
 
         }
