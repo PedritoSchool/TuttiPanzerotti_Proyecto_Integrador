@@ -13,7 +13,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
     {
         public bool ExisteCliente(string numerotelefono, int idexcluir = 0)
         {
-            string sql = "SELECT COUNT (*) FROM CLIENTES WHERE NumeroDeTelefono = @Telefono AND idCliente <> @idExcluir";
+            string sql = "SELECT COUNT (*) FROM CLIENTES WHERE NumeroDeTelefono = @Telefono AND Estado = 'Activo' AND idCliente <> @idExcluir";
             using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
             {
 

@@ -11,6 +11,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
+
 
 namespace TuttiPanzerotti_Proyecto_Integrador
 {
@@ -26,6 +28,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_FiltrarTelefonoPedidos, "Buscar por Teléfono...", false);
             dataGridView_Carrito.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView_Pedidos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView_Pedidos.AllowUserToAddRows = false;
 
 
 
@@ -37,6 +40,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             cargarSaboresEnComboBox();
             CargarPedidosEnGrilla();
+            ActualizarEstado();
         }
 
 
@@ -136,6 +140,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 }
                 MessageBox.Show("Pedido registrado exitosamente", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarPedidosEnGrilla();
+                cargarSaboresEnComboBox();
                 txtbox_Nombre.ReadOnly = false;
                 txtbox_Apellido.ReadOnly = false;
                 txtbox_Direccion.ReadOnly = false;
@@ -187,7 +192,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             using (SQLiteConnection sqlcon = ConexionBD.ObtenerConexion())
             {
-                string query = "SELECT idSabor, Nombre,CostoUnitarioEmpanadas FROM Sabores WHERE Stock > 0 ORDER BY Nombre";
+                string query = "SELECT idSabor, Nombre, CostoUnitarioEmpanadas FROM Sabores WHERE Stock > 0 AND Estado = 'Activo' ORDER BY Nombre";
                 using (SQLiteCommand cmd = new SQLiteCommand(query, sqlcon))
                 {
                     using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(cmd))
@@ -202,37 +207,23 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
         }
 
-        private int ObtenerStockGeneral(int idSabor)
-        {
-            using (SQLiteConnection sqlcon = ConexionBD.ObtenerConexion())
-            {
-                string query = "SELECT SUM(Stock) FROM Sabores WHERE idSabor = @idSabor";
-                using (SQLiteCommand cmd = new SQLiteCommand(query, sqlcon))
-                {
-                    cmd.Parameters.AddWithValue("@idSabor", idSabor);
-                    object result = cmd.ExecuteScalar();
-                    if (result != null && int.TryParse(result.ToString(), out int stock))
-                    {
-                        return stock;
-                    }
-                    else
-                    {
-                        return 0; // Retorna 0 si no se encuentra el sabor o hay un error
-                    }
-                }
-            }
-        }
+       
 
         private void numericUpDown_CantidadTotal_ValueChanged(object sender, EventArgs e)
         {
-            if (comboBox_Sabores.SelectedValue != null && int.TryParse(comboBox_Sabores.SelectedValue.ToString(), out int idSabor))
+            if (cargandoPedidoParaEditar) 
             {
-
-                if (ObtenerStockGeneral(int.Parse(comboBox_Sabores.SelectedValue.ToString())) < 0)
-                {
-                    MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
+                return; 
             }
+            int stockCatalogo = obtenerStockTotalCatalogo();
+            if (numericUpDown_CantidadTotal.Value > stockCatalogo) 
+            {
+                MessageBox.Show($"La cantidad total ({numericUpDown_CantidadTotal.Value}) supera el stock disponible en el catálogo ({stockCatalogo} empanadas en total).","Stock insuficiente en catálogo",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+
+                numericUpDown_CantidadTotal.Value = stockCatalogo;
+            }
+            ActualizarEstado();
+            
         }
 
         private void button_1DocenaRapido_Click(object sender, EventArgs e)
@@ -261,7 +252,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 return;
             }
 
-            if (cantidad > ObtenerStockGeneral(int.Parse(comboBox_Sabores.SelectedValue.ToString())))
+            if (cantidad > ObtenerStock(int.Parse(comboBox_Sabores.SelectedValue.ToString())))
             {
                 MessageBox.Show("La cantidad solicitada excede el stock disponible.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -311,7 +302,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             numericUpDown_CantidadTotal.Enabled = SumarCarrito() == 0;
             button_1DocenaRapido.Enabled = SumarCarrito() == 0;
             button_MediaDocena.Enabled = SumarCarrito() == 0;
-            lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
+            ActualizarEstado();
 
         }
         private int SumarCarrito()
@@ -393,49 +384,21 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void button_BorrarFila_Click(object sender, EventArgs e)
         {
-            //Cambiar, tenes que hacer la baja logica no una eliminación. 
-            if (dataGridView_Carrito.SelectedRows.Count > 0)
+            if (dataGridView_Carrito.SelectedRows.Count == 0 || dataGridView_Carrito.SelectedRows[0].IsNewRow)
             {
-                DataGridViewRow filaseleccionada = dataGridView_Carrito.SelectedRows[0];
-                if (!filaseleccionada.IsNewRow)
-                {
-                    dataGridView_Carrito.Rows.Remove(filaseleccionada);
-
-                    numericUpDown_CantidadTotal.Enabled = SumarCarrito() == 0;
-                    button_1DocenaRapido.Enabled = SumarCarrito() == 0;
-                    button_MediaDocena.Enabled = SumarCarrito() == 0;
-
-                    if (numericUpDown_CantidadTotal.Value > 0)
-                    {
-                        lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()}";
-                    }
-
-                    else
-                    {
-                        lbl_EstadoActualCantidadEmpanada.Text = "Seleccione cantidad total";
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Por favor, seleccione una fila del carrito para eliminar", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
+                MessageBox.Show("Por favor, seleccione una fila del carrito para eliminar", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
 
-            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+            dataGridView_Carrito.Rows.Remove(dataGridView_Carrito.SelectedRows[0]);
 
-            {
-                string consulta = "SELECT Stock FROM Sabores WHERE idSabor = @idSabor";
-                using (SQLiteCommand cmd = new SQLiteCommand(consulta, conexion))
-                {
-                    cmd.Parameters.AddWithValue("@idSabor", comboBox_Sabores.SelectedValue);
-                    object result = cmd.ExecuteScalar();
-                    if (result != null && int.TryParse(result.ToString(), out int stock))
-                    {
-                        // Actualizar la etiqueta con el stock disponible
-                        lbl_EstadoActualCantidadEmpanada.Text = $"Stock disponible: {stock}";
-                    }
-                }
-            }
+            bool carritoVacio = SumarCarrito() == 0;
+            numericUpDown_CantidadTotal.Enabled = carritoVacio;
+            button_1DocenaRapido.Enabled = carritoVacio;
+            button_MediaDocena.Enabled = carritoVacio;
+
+            ActualizarEstado();
         }
 
         private void button_ModificarPedido_Click(object sender, EventArgs e)
@@ -489,7 +452,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 numericUpDown_CantidadTotal.Enabled = carritoVacio;
                 button_1DocenaRapido.Enabled = carritoVacio;
                 button_MediaDocena.Enabled = carritoVacio;
-                lbl_EstadoActualCantidadEmpanada.Text = $"Faltan {numericUpDown_CantidadTotal.Value - SumarCarrito()} empanadas";
+                ActualizarEstado();
                 tabControl1.SelectedIndex = 0;
                 MessageBox.Show("Pedido cargado. Se puede modificar sus sabores o la cantidad total");
             }
@@ -646,7 +609,8 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                      FROM Detalle_Pedidos
                      GROUP BY idPedido, idSabor) dp ON p.idPedido = dp.idPedido
                      LEFT JOIN Sabores s ON dp.idSabor = s.idSabor 
-                     WHERE p.Estado <> 'Cancelado'
+                     WHERE p.Estado NOT IN ('Cancelado','Entregado')
+                     AND NOT EXISTS (SELECT 1 FROM Ventas v WHERE v.idPedidos = p.idPedido AND v.Estado = 1)
                      GROUP BY p.idPedido, c.Nombre, c.Apellido, c.NumeroDeTelefono, p.CantidadTotal, p.Fecha, p.Estado 
                      ORDER BY p.Fecha DESC";
             CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView_Pedidos, consulta);
@@ -719,6 +683,17 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 }
             }
         }
+        private int obtenerStockTotalCatalogo() 
+        {
+            using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) 
+            {
+                string consulta = "SELECT IFNULL(SUM(Stock),0) FROM Sabores WHERE Stock > 0 AND Estado = 'Activo';";
+                using (SQLiteCommand comando = new SQLiteCommand(consulta, conexion))
+                {
+                    return Convert.ToInt32(comando.ExecuteScalar());
+                }
+            }
+        }
 
         private void button_BuscarGestionP_Click(object sender, EventArgs e)
         { 
@@ -737,7 +712,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                      FROM Detalle_Pedidos
                      GROUP BY idPedido, idSabor) dp ON p.idPedido = dp.idPedido
                      LEFT JOIN Sabores s ON dp.idSabor = s.idSabor 
-                     WHERE (@telefono = '' OR c.NumeroDeTelefono LIKE '%' || @telefono || '%') AND p.Estado <> 'Cancelado'
+                     WHERE (@telefono = '' OR c.NumeroDeTelefono LIKE '%' || @telefono || '%') AND p.Estado NOT IN ('Cancelado','Entregado')
                      GROUP BY p.idPedido, c.Nombre, c.Apellido, c.NumeroDeTelefono, p.CantidadTotal, p.Fecha, p.Estado 
                      ORDER BY p.Fecha DESC";
                 string filtro = txtbox_FiltrarTelefonoPedidos.Text.Trim();
@@ -760,6 +735,26 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             catch (Exception ex)
             {
                 MessageBox.Show($"Error al buscar pedidos: {ex.Message}");
+            }
+        }
+
+        private void ActualizarEstado()
+        {
+            int total = (int)numericUpDown_CantidadTotal.Value;
+            int cargadas = SumarCarrito();
+
+            if (total <= 0)
+            {
+                lbl_EstadoActualCantidadEmpanada.Text = "Estado: Seleccione cantidad total";
+
+            }
+            else if (cargadas < total)
+            {
+                lbl_EstadoActualCantidadEmpanada.Text = $"Estado: {total - cargadas} empanadas";
+            }
+            else 
+            {
+                lbl_EstadoActualCantidadEmpanada.Text = "Estado: Pedido completo";
             }
         }
 

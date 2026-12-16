@@ -140,5 +140,96 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 }
             }
         }
+
+        public static bool MarcarPedidoComoEntregado(params DataGridView[] grillas)
+        {
+            DataGridView grillaSeleccionada = null;
+            foreach (var g in grillas)
+            {
+                if (g != null && g.Focused && g.CurrentRow != null)
+                {
+                    grillaSeleccionada = g;
+                    break;
+                }
+            }
+            if (grillaSeleccionada == null)
+            {
+                foreach (var g in grillas)
+                {
+                    grillaSeleccionada = g;
+                    break;
+
+
+                }
+            }
+        
+                if (grillaSeleccionada == null)
+                {
+                    MessageBox.Show("Selecciona un registro de la grilla para marcarlo como entregado", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+                if (!grillaSeleccionada.Columns.Contains("idPedido") || grillaSeleccionada.CurrentRow.Cells["idPedido"].Value == null)
+                {
+                    MessageBox.Show("La fila seleccionada no contine un numero de pedido valido", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+
+                }
+                int idPedido = Convert.ToInt32(grillaSeleccionada.CurrentRow.Cells["idPedido"].Value);
+            try
+            {
+                using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                {
+                    string consultaVenta = "SELECT COUNT (*) FROM Ventas WHERE idPedidos = @idPedido AND Estado = 1;";
+                    using (SQLiteCommand comandoVerificar = new SQLiteCommand(consultaVenta, conexion))
+                    {
+                        comandoVerificar.Parameters.AddWithValue("@idPedido", idPedido);
+                        int tieneVenta = Convert.ToInt32(comandoVerificar.ExecuteScalar());
+
+                        if (tieneVenta == 0)
+                        {
+                            MessageBox.Show("Este pedido todavia no fue cobrado.Primero debes registrar el pago en el módulo de Ventas antes de marcarlo como entregado aqui en logistica", "Pago Pendiente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return false;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
+                return false;
+
+            }
+                string nombreCliente = grillaSeleccionada.Columns.Contains("Cliente") && grillaSeleccionada.CurrentRow.Cells["Cliente"].Value != null ? grillaSeleccionada.CurrentRow.Cells["Cliente"].Value.ToString() : "el cliente seleccionado";
+                string direccion = grillaSeleccionada.Columns.Contains("Direccion") && grillaSeleccionada.CurrentRow.Cells["Direccion"].Value != null ? grillaSeleccionada.CurrentRow.Cells["Direccion"].Value.ToString() : "";
+                string textoDestino = string.IsNullOrWhiteSpace(direccion) ? nombreCliente : $"{nombreCliente} (Dirección: {direccion})";
+
+                DialogResult confirmacion = MessageBox.Show($"¿Confirmas que el pedido de {textoDestino} fue entregado?", "Confirmar Entrega", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (confirmacion != DialogResult.Yes)
+                {
+                    return false;
+                }
+
+                try
+                {
+                    using (SQLiteConnection conexion = ConexionBD.ObtenerConexion())
+                    {
+                        string consultaPedido = "UPDATE Pedidos SET Estado = 'Entregado' WHERE idPedido = @idPedido;";
+                        using (SQLiteCommand comandoPedido = new SQLiteCommand(consultaPedido, conexion))
+                        {
+                            comandoPedido.Parameters.AddWithValue("@idPedido", idPedido);
+                            comandoPedido.ExecuteNonQuery();
+                        }
+                    }
+                    MessageBox.Show($"Pedido de {nombreCliente} marcado como entregado", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error interno en la base de datos: {ex.Message}");
+                    return false;
+
+                }
+        }   
     }
 }
+

@@ -91,6 +91,7 @@
             this.button_IniciarSesion.TabIndex = 3;
             this.button_IniciarSesion.Text = "Iniciar sesión";
             this.button_IniciarSesion.UseVisualStyleBackColor = false;
+            this.button_IniciarSesion.Click += new System.EventHandler(this.button_IniciarSesion_Click);
             // 
             // linkLabel_Pin_Olvidado
             // 

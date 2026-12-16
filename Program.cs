@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using QuestPDF.Infrastructure;
 
 namespace TuttiPanzerotti_Proyecto_Integrador
 {
@@ -16,7 +18,10 @@ namespace TuttiPanzerotti_Proyecto_Integrador
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormMenuPrincipal());
+            CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("es-AR");
+            CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("es-AR");
+            QuestPDF.Settings.License = LicenseType.Community;
+            Application.Run(new FormAcceso());
         }
     }
 }

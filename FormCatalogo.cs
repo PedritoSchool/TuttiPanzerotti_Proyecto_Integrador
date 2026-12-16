@@ -20,6 +20,9 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             InitializeComponent();
             CodigoRepetitivoSolucion.AplicarTextoInvisible(txtbox_BuscarSabor, "Buscar sabor...", false);
             CodigoRepetitivoSolucion.CargarDatosGrilla(dataGridView1, "SELECT * FROM Sabores WHERE Estado = 'Activo'");
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.MultiSelect = false;
+            button_ModificarSabor.Enabled = false;
 
         }
 
@@ -51,7 +54,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 using (SQLiteConnection conexion = ConexionBD.ObtenerConexion()) //Esta sintaxis es la que tengo que usar al principio de cada método que requiera conexión a la base de datos
                 {
                     string nombreSabor = txtbox_NombreSabor.Text.Trim();
-                    using (SQLiteCommand csaborexistente = new SQLiteCommand("SELECT Nombre FROM Sabores", conexion))
+                    using (SQLiteCommand csaborexistente = new SQLiteCommand("SELECT Nombre FROM Sabores WHERE Estado = 'Activo'", conexion))
                     {
                         using (SQLiteDataReader lector = csaborexistente.ExecuteReader())
                         {
@@ -245,14 +248,15 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             }
 
             }
-              
-        
+
+
         #endregion
         #region Grilla 
-        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
+
                 DataGridViewRow filaSeleccionada = dataGridView1.Rows[e.RowIndex];
                 idSaborSeleccionado = Convert.ToInt32(filaSeleccionada.Cells["idSabor"].Value);
                 txtbox_NombreSabor.Text = filaSeleccionada.Cells["Nombre"].Value.ToString();
@@ -263,6 +267,10 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 radioButton_No_PrecioUnitario.Checked = true;
                 txtbox_costoUnitario_de_Elaboracion.Enabled = false;
                 txtbox_IngresarPrecioUnitarioEmpanadas.Enabled = false;
+
+                button_RegistrarSabor.Enabled = false;
+                button_ModificarSabor.Enabled = true;
+
             }
         }
         #endregion
@@ -288,6 +296,9 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             txtbox_IngresarPrecioUnitarioEmpanadas.Enabled = true;
             idSaborSeleccionado = 0;
             ActualizarEtiqueta();
+            dataGridView1.ClearSelection();
+            button_RegistrarSabor.Enabled = true;
+            button_ModificarSabor.Enabled = false;
         }
 
         private void radioButton_Si_PrecioUnitario_CheckedChanged(object sender, EventArgs e)
@@ -316,12 +327,12 @@ namespace TuttiPanzerotti_Proyecto_Integrador
 
         private void button_EliminarSabor_Click(object sender, EventArgs e)
         {
-           
-            if (idSaborSeleccionado == 0)
+            if (dataGridView1.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Por favor, seleccione un sabor para eliminar.");
                 return;
             }
+            int idParaEliminar = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["idSabor"].Value);
             DialogResult resultado = MessageBox.Show("¿Está seguro de que desea eliminar este sabor? Esta acción no se puede deshacer.", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (resultado == DialogResult.No)
             {
@@ -334,7 +345,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
                 {
                     using (SQLiteCommand comando = new SQLiteCommand(sql, conexion))
                     {
-                        comando.Parameters.AddWithValue("@idSabor", idSaborSeleccionado);
+                        comando.Parameters.AddWithValue("@idSabor", idParaEliminar);
                         int filasAfectadas = comando.ExecuteNonQuery();
                         if (filasAfectadas > 0)
                         {
@@ -397,7 +408,7 @@ namespace TuttiPanzerotti_Proyecto_Integrador
             {
                 dataGridView1.Columns["Estado"].Visible = false;
             }
+            dataGridView1.ClearSelection();
         }
-
     }
 }

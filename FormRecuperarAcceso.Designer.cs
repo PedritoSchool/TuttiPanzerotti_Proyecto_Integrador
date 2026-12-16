@@ -33,15 +33,15 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox_Minimizar = new System.Windows.Forms.PictureBox();
             this.pictureBox_Cerrar = new System.Windows.Forms.PictureBox();
-            this.button_IniciarSesion = new System.Windows.Forms.Button();
+            this.button_Verificar = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.txtbox_IngresarPIN = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtbox_PInNuevo = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
+            this.txtbox_PinNuevo2 = new System.Windows.Forms.TextBox();
+            this.button_GuardarPIN_Nuevo = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Minimizar)).BeginInit();
@@ -90,17 +90,18 @@
             this.pictureBox_Cerrar.TabStop = false;
             this.pictureBox_Cerrar.Click += new System.EventHandler(this.pictureBox_Cerrar_Click);
             // 
-            // button_IniciarSesion
+            // button_Verificar
             // 
-            this.button_IniciarSesion.BackColor = System.Drawing.Color.Red;
-            this.button_IniciarSesion.FlatAppearance.BorderSize = 0;
-            this.button_IniciarSesion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button_IniciarSesion.Location = new System.Drawing.Point(296, 172);
-            this.button_IniciarSesion.Name = "button_IniciarSesion";
-            this.button_IniciarSesion.Size = new System.Drawing.Size(476, 40);
-            this.button_IniciarSesion.TabIndex = 10;
-            this.button_IniciarSesion.Text = "Verificar";
-            this.button_IniciarSesion.UseVisualStyleBackColor = false;
+            this.button_Verificar.BackColor = System.Drawing.Color.Red;
+            this.button_Verificar.FlatAppearance.BorderSize = 0;
+            this.button_Verificar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button_Verificar.Location = new System.Drawing.Point(296, 172);
+            this.button_Verificar.Name = "button_Verificar";
+            this.button_Verificar.Size = new System.Drawing.Size(476, 40);
+            this.button_Verificar.TabIndex = 10;
+            this.button_Verificar.Text = "Verificar";
+            this.button_Verificar.UseVisualStyleBackColor = false;
+            this.button_Verificar.Click += new System.EventHandler(this.button_IniciarSesion_Click);
             // 
             // label1
             // 
@@ -119,21 +120,21 @@
             this.txtbox_IngresarPIN.Size = new System.Drawing.Size(472, 26);
             this.txtbox_IngresarPIN.TabIndex = 8;
             // 
-            // textBox1
+            // txtbox_PInNuevo
             // 
-            this.textBox1.Location = new System.Drawing.Point(298, 261);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(396, 26);
-            this.textBox1.TabIndex = 14;
+            this.txtbox_PInNuevo.Location = new System.Drawing.Point(298, 261);
+            this.txtbox_PInNuevo.Name = "txtbox_PInNuevo";
+            this.txtbox_PInNuevo.Size = new System.Drawing.Size(396, 26);
+            this.txtbox_PInNuevo.TabIndex = 14;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(301, 108);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(317, 20);
+            this.label2.Size = new System.Drawing.Size(70, 20);
             this.label2.TabIndex = 15;
-            this.label2.Text = "¿Cual es el nombre de tu escuela primaria? ";
+            this.label2.Text = "Mascota";
             // 
             // label3
             // 
@@ -153,40 +154,41 @@
             this.label4.TabIndex = 17;
             this.label4.Text = "Ingrese de nuevo: ";
             // 
-            // textBox2
+            // txtbox_PinNuevo2
             // 
-            this.textBox2.Location = new System.Drawing.Point(298, 328);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(396, 26);
-            this.textBox2.TabIndex = 18;
+            this.txtbox_PinNuevo2.Location = new System.Drawing.Point(298, 328);
+            this.txtbox_PinNuevo2.Name = "txtbox_PinNuevo2";
+            this.txtbox_PinNuevo2.Size = new System.Drawing.Size(396, 26);
+            this.txtbox_PinNuevo2.TabIndex = 18;
             // 
-            // button1
+            // button_GuardarPIN_Nuevo
             // 
-            this.button1.BackColor = System.Drawing.Color.Red;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(298, 378);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(476, 40);
-            this.button1.TabIndex = 19;
-            this.button1.Text = "Guardar PIN nuevo";
-            this.button1.UseVisualStyleBackColor = false;
+            this.button_GuardarPIN_Nuevo.BackColor = System.Drawing.Color.Red;
+            this.button_GuardarPIN_Nuevo.FlatAppearance.BorderSize = 0;
+            this.button_GuardarPIN_Nuevo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button_GuardarPIN_Nuevo.Location = new System.Drawing.Point(298, 378);
+            this.button_GuardarPIN_Nuevo.Name = "button_GuardarPIN_Nuevo";
+            this.button_GuardarPIN_Nuevo.Size = new System.Drawing.Size(476, 40);
+            this.button_GuardarPIN_Nuevo.TabIndex = 19;
+            this.button_GuardarPIN_Nuevo.Text = "Guardar PIN nuevo";
+            this.button_GuardarPIN_Nuevo.UseVisualStyleBackColor = false;
+            this.button_GuardarPIN_Nuevo.Click += new System.EventHandler(this.button_GuardarPIN_Nuevo_Click);
             // 
             // FormRecuperarAcceso
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.button_GuardarPIN_Nuevo);
+            this.Controls.Add(this.txtbox_PinNuevo2);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.txtbox_PInNuevo);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox_Minimizar);
             this.Controls.Add(this.pictureBox_Cerrar);
-            this.Controls.Add(this.button_IniciarSesion);
+            this.Controls.Add(this.button_Verificar);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtbox_IngresarPIN);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -194,6 +196,7 @@
             this.Opacity = 0.9D;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormRecuperarAcceso";
+            this.Load += new System.EventHandler(this.FormRecuperarAcceso_Load);
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.FormRecuperarAcceso_MouseDown);
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
@@ -210,14 +213,14 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox_Minimizar;
         private System.Windows.Forms.PictureBox pictureBox_Cerrar;
-        private System.Windows.Forms.Button button_IniciarSesion;
+        private System.Windows.Forms.Button button_Verificar;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtbox_IngresarPIN;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtbox_PInNuevo;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtbox_PinNuevo2;
+        private System.Windows.Forms.Button button_GuardarPIN_Nuevo;
     }
 }
